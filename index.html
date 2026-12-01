@@ -1418,6 +1418,25 @@ html[data-theme="light"] .modebar{background:#edf2f5!important;border-color:#d7e
 html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#263e4b,#152a35)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.chat>.msg{animation:none!important}.panel,.modebar button,.composer,#home-screen .core-button{transition:none!important}}
 </style>
+
+<style id="bosley-instagram-inspired-mobile-navigation">
+/* Mobile-first, thumb-reachable navigation inspired by modern social app ergonomics. */
+#bosley-mobile-nav{display:none}
+@media(max-width:700px){
+ #bosley-mobile-nav{display:flex;position:relative;z-index:8;flex:0 0 auto;align-items:stretch;justify-content:space-around;gap:3px;width:100%;padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px));margin:0;border-top:1px solid rgba(143,197,220,.14);background:rgba(7,10,14,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+ #bosley-mobile-nav button{appearance:none;display:flex;flex:1 1 20%;min-width:0;min-height:49px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:1px solid transparent;border-radius:13px;background:transparent;color:#91a1aa;touch-action:manipulation;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+ #bosley-mobile-nav button span{font-size:19px;line-height:1.1;font-weight:600}
+ #bosley-mobile-nav button small{font:500 9px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.015em}
+ #bosley-mobile-nav button[aria-current="page"]{background:rgba(143,197,220,.11);border-color:rgba(143,197,220,.18);color:#e9f6fc}
+ #bosley-mobile-nav button:active{transform:scale(.96)}
+ #bosley-mobile-nav button:focus-visible{outline:2px solid #9bd2e8;outline-offset:2px}
+ #panel .bottom{padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ html[data-theme="light"] #bosley-mobile-nav{background:rgba(249,252,253,.96);border-top-color:#dbe5ea}
+ html[data-theme="light"] #bosley-mobile-nav button{color:#667780}
+ html[data-theme="light"] #bosley-mobile-nav button[aria-current="page"]{background:#e7f1f6;border-color:#cfdee6;color:#17313e}
+}
+@media(prefers-reduced-motion:reduce){#bosley-mobile-nav button{transition:none}}
+</style>
 </head>
 <body><div id="bosley-splash" role="button" tabindex="0" aria-label="Enter Bosley"><div class="bs-inner"><div class="bs-orbit" aria-hidden="true"><span class="bs-orbit-dot"></span><svg class="bs-ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C34 8 18 27 18 52v40c0 5 4 7 8 4l11-9 12 10c3 2 6 2 9-1l2-2 12 8c3 2 6 1 8-2l9-12 8 7c4 3 8 1 8-4V52C102 27 86 8 60 8Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="45" cy="51" rx="7.2" ry="10.2" fill="#050505"/><ellipse cx="75" cy="51" rx="7.2" ry="10.2" fill="#050505"/></svg></div><div class="bs-wordmark">BOSLEY</div><div class="bs-tagline">A quieter way to get things done.</div><div class="bs-meta">VOICE <i></i> MEMORY <i></i> AUTOMATION</div><div class="bs-enter"><span>INITIALISING COMPANION</span><b></b><span>TAP TO ENTER</span></div></div></div><script>
 /* Independent splash failsafe: keep the launch overlay from trapping users if app boot code fails. */
@@ -1535,6 +1554,13 @@ html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#2
 </section><h3 style="margin-top:14px">Local knowledge graph</h3><p class="mute">Explore links between your saved tasks, memories and workflows. This index is generated on this device and is not uploaded.</p><input id="knowledge-search" maxlength="120" placeholder="Search linked items…" aria-label="Search knowledge graph"><p class="status" id="knowledge-status" aria-live="polite">Local index ready.</p><div id="knowledge-items" class="items"></div><div class="actions"><button type="button" id="memoryclear">Clear saved memory</button><button type="button" id="activityclear">Clear activity log</button></div></section>
  <div class="chat-tools"><button type="button" id="chat-history-toggle" aria-expanded="false">◷ Chat history</button><button type="button" id="chat-new">＋ New chat</button><span id="chat-history-status">Saved conversations are kept in your account.</span></div><section id="chat-history-panel" class="chat-history-panel" hidden><div class="chat-history-head"><strong>Saved conversations</strong><button type="button" id="chat-history-close">×</button></div><input id="chat-history-search" type="search" maxlength="100" placeholder="Search conversations…" aria-label="Search conversations"><div id="chat-history-items" class="chat-history-items"></div></section><section class="chat" id="chat" role="log" aria-live="off"><button type="button" class="chat-jump" id="chat-jump-latest" aria-label="Jump to latest message" title="Jump to latest message" hidden>↓</button></section>
  <div class="image-attachment" id="imageattachment" hidden><img id="imagepreview" alt="Image ready to send to Bosley"><div><strong>Image attached</strong><small>Sent only when you press send</small></div><button type="button" id="removeimage" aria-label="Remove attached image">×</button></div><div class="file-attachment" id="file-attachment" hidden><strong id="file-attachment-label">Files attached</strong><button type="button" id="remove-files" aria-label="Remove attached files">×</button></div><input id="file-input" type="file" accept="image/*,.txt,.md,.json,.csv,.log,.xml,.yaml,.yml,.html,.css,.js,.ts" multiple hidden><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><div class="attach-menu" id="attach-menu" role="menu" aria-label="Add to message" hidden><button type="button" id="attach-files" role="menuitem"><span>＋</span> Photos &amp; files</button><button type="button" id="camera" role="menuitem"><span>▧</span> Take a photo</button><button type="button" id="screen" role="menuitem" hidden><span>▣</span> Capture screen</button><button type="button" id="attach-workspace" role="menuitem"><span>▤</span> Open workspace</button><button type="button" id="attach-automation" role="menuitem"><span>✦</span> Open AI agents &amp; automations</button><button type="button" id="attach-skills" role="menuitem"><span>✳</span> Open skills</button></div><form class="composer" id="form"><button type="button" id="plus" aria-label="Open attachments and tools" aria-expanded="false" title="Add files or tools">+</button><button type="button" id="mic" aria-label="Start voice input" title="Voice input">🎙</button><input id="in" placeholder="Message Bosley…" autocomplete="off" maxlength="2000" aria-label="Message"><button id="send" aria-label="Send message">↑</button></form>
+<nav id="bosley-mobile-nav" aria-label="Primary navigation">
+ <button type="button" data-bosley-tab="home" aria-label="Home" aria-current="false"><span aria-hidden="true">⌂</span><small>Home</small></button>
+ <button type="button" data-bosley-tab="chat" aria-label="Chat" aria-current="page"><span aria-hidden="true">◉</span><small>Chat</small></button>
+ <button type="button" data-bosley-tab="workspace" aria-label="Workspace" aria-current="false"><span aria-hidden="true">▤</span><small>Workspace</small></button>
+ <button type="button" data-bosley-tab="automation" aria-label="Automations" aria-current="false"><span aria-hidden="true">⌘</span><small>Automate</small></button>
+ <button type="button" data-bosley-tab="more" aria-label="More pages" aria-current="false"><span aria-hidden="true">•••</span><small>More</small></button>
+</nav>
  <footer class="bottom"><span>CTRL/ALT+SHIFT+B</span><span><button id="stop" hidden>■ STOP</button><button id="voice">VOICE ON</button><button type="button" id="live-talk-start" title="Start a live voice conversation">◉ LIVE TALK</button><button id="new">NEW CHAT</button></span></footer>
 </section>
 
@@ -5435,9 +5461,22 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
 (()=>{const init=()=>{
  const home=document.getElementById("home-screen"),panel=document.getElementById("panel"),core=document.getElementById("home-core");
  if(!home||!panel||!core||home.dataset.bound==="1")return;home.dataset.bound="1";
- const showHome=()=>{home.classList.remove("expanded");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");};
+ const mobileNav=document.getElementById("bosley-mobile-nav");
+ const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
+ const showHome=()=>{home.classList.remove("expanded");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
  window.BosleyShowHome=showHome;
- const showChat=()=>{document.body.classList.remove("bosley-home");home.classList.remove("expanded");panel.hidden=false;const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};
+ const showChat=()=>{document.body.classList.remove("bosley-home");home.classList.remove("expanded");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};
+ mobileNav?.addEventListener("click",event=>{
+  const button=event.target.closest("[data-bosley-tab]");if(!button)return;
+  const tab=button.dataset.bosleyTab;
+  if(tab==="home"){showHome();return}
+  if(tab==="chat"){showChat();return}
+  if(tab==="more"){showChat();setMobileTab("more");document.getElementById("dock-open")?.click();return}
+  const view=tab==="workspace"?"ws":"automation";
+  showChat();setMobileTab(tab);
+  if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
+  else document.querySelector('[data-open-view="'+view+'"]')?.click();
+ });
  core.addEventListener("click",()=>{const expanded=home.classList.toggle("expanded");core.setAttribute("aria-expanded",String(expanded));});
  document.getElementById("home-chat-open")?.addEventListener("click",showChat);
  document.getElementById("home-screen").querySelectorAll("[data-home-view]").forEach(button=>button.addEventListener("click",()=>{

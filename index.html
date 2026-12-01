@@ -1437,6 +1437,72 @@ html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#2
 }
 @media(prefers-reduced-motion:reduce){#bosley-mobile-nav button{transition:none}}
 </style>
+
+<style id="bosley-social-space-home">
+/* Bosley's own social-space language: personal, content-led, welcoming, not a clone of another network. */
+#home-screen{display:none;position:absolute;inset:58px 0 0;z-index:4;overflow:auto;align-items:flex-start;justify-content:center;padding:clamp(18px,3vw,34px) clamp(14px,3vw,30px) 28px;background:radial-gradient(ellipse at 10% 0%,rgba(49,104,128,.18),transparent 42%),linear-gradient(160deg,#090e13,#06090d 65%,#0b1117);isolation:isolate}
+#home-screen::before{content:"";position:fixed;inset:58px 0 0;z-index:-1;opacity:.22;pointer-events:none;background-image:linear-gradient(rgba(117,157,180,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.22) 1px,transparent 1px);background-size:44px 44px}
+body.bosley-home #home-screen{display:flex}
+body.bosley-home #panel{position:fixed}
+body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
+#home-screen .home-social-shell{width:min(100%,760px);display:flex;flex-direction:column;gap:23px;margin:auto}
+.home-welcome{display:flex;align-items:center;gap:14px;min-width:0}
+.home-profile-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:17px;color:#071017;background:linear-gradient(145deg,#cce6f1,#75a9bf);box-shadow:0 8px 28px rgba(80,155,185,.16)}
+.home-profile-mark svg{width:24px;height:29px}
+.home-welcome-copy{min-width:0;flex:1}
+.home-eyebrow{display:block;color:#91b8ca;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.16em}
+.home-welcome h1{margin:4px 0 3px;color:#f2f7fa;font:650 clamp(22px,4vw,30px)/1.12 system-ui,-apple-system,sans-serif;letter-spacing:-.045em}
+.home-welcome p{margin:0;color:#9baab3;font:400 12px/1.5 system-ui,-apple-system,sans-serif}
+.home-inbox-button{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(155,198,218,.2);border-radius:15px;background:rgba(255,255,255,.045);color:#d8edf6;font-size:19px}
+.home-quick-compose{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid rgba(144,188,209,.2);border-radius:19px;background:linear-gradient(120deg,rgba(19,33,42,.94),rgba(12,19,25,.96));box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.home-compose-mark{width:34px;height:34px;border:0;border-radius:12px;background:rgba(142,196,220,.12);color:#bfe1ef;font-size:17px}
+.home-compose-prompt{flex:1;min-width:0;border:0;background:transparent;color:#a9b9c2;text-align:left;font:500 13px system-ui,-apple-system,sans-serif}
+.home-compose-send{width:34px;height:34px;border:0;border-radius:12px;background:#d9edf5;color:#14232b;font-size:20px}
+.home-section{display:flex;flex-direction:column;gap:13px}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.home-section-heading h2{margin:4px 0 0;color:#edf4f7;font:620 clamp(16px,2.5vw,19px)/1.2 system-ui,-apple-system,sans-serif;letter-spacing:-.025em}
+.home-section-note{color:#8eaab8;font:500 10px system-ui,-apple-system,sans-serif}
+.home-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-tool-card{display:flex;align-items:center;gap:11px;min-width:0;min-height:75px;padding:12px;border:1px solid rgba(148,185,202,.14);border-radius:17px;background:linear-gradient(145deg,rgba(21,29,36,.94),rgba(12,17,22,.96));color:#edf5f8;text-align:left;box-shadow:0 8px 25px rgba(0,0,0,.13);transition:transform .2s,border-color .2s,background .2s}
+.home-tool-card:hover{transform:translateY(-2px);border-color:rgba(151,205,228,.42);background:linear-gradient(145deg,rgba(27,43,53,.98),rgba(14,22,29,.98))}
+.home-tool-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(147,198,220,.16);border-radius:13px;background:rgba(125,178,201,.1);color:#b7dced;font-size:19px}
+.home-tool-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.home-tool-copy strong{overflow:hidden;color:#edf4f7;font:650 12px system-ui,-apple-system,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.home-tool-copy small{overflow:hidden;color:#92a2ab;font:400 10px system-ui,-apple-system,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.home-tool-arrow{color:#82aabd;font-size:14px}
+.home-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.home-feature-card,.home-pulse-card{display:flex;min-height:166px;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid rgba(148,185,202,.15);border-radius:19px;background:linear-gradient(145deg,rgba(18,28,35,.96),rgba(10,15,20,.98));box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.home-pulse-card{background:radial-gradient(ellipse at 90% 0%,rgba(90,156,184,.16),transparent 55%),linear-gradient(145deg,rgba(18,28,35,.96),rgba(10,15,20,.98))}
+.home-card-topline{width:100%;display:flex;align-items:center;justify-content:space-between}
+.home-card-spark{color:#b4d9e9}
+.home-feature-card h2{margin:14px 0 5px;color:#edf4f7;font:650 17px system-ui,-apple-system,sans-serif;letter-spacing:-.03em}
+.home-feature-card p,.home-pulse-card p{margin:0 0 14px;color:#9aabb4;font:400 11px/1.55 system-ui,-apple-system,sans-serif}
+.home-card-action{display:flex;align-items:center;gap:12px;margin-top:auto;padding:0;border:0;background:transparent;color:#c5e4f0;font:650 11px system-ui,-apple-system,sans-serif}
+.home-card-action span{font-size:15px}
+.home-live-dot{width:7px;height:7px;border-radius:50%;background:#8fc8a7;box-shadow:0 0 12px rgba(143,200,167,.6)}
+.home-pulse-brand{display:flex;align-items:center;gap:9px;margin:14px 0 7px;color:#e5f3f8}
+.home-pulse-brand span{display:grid;width:29px;height:29px;place-items:center;border:1px solid rgba(145,199,220,.4);border-radius:50%;color:#bfe4f2}
+.home-pulse-brand strong{font:700 11px ui-monospace,monospace;letter-spacing:.14em}
+.home-footer{display:flex;justify-content:space-between;gap:12px;padding-top:4px;color:#627681;font:500 8px ui-monospace,monospace;letter-spacing:.12em}
+html[data-theme="light"] #home-screen{background:radial-gradient(ellipse at 10% 0%,rgba(102,164,190,.14),transparent 42%),linear-gradient(160deg,#f5f9fb,#edf3f6)}
+html[data-theme="light"] #home-screen::before{opacity:.2}
+html[data-theme="light"] .home-welcome h1,html[data-theme="light"] .home-section-heading h2,html[data-theme="light"] .home-tool-copy strong,html[data-theme="light"] .home-feature-card h2,html[data-theme="light"] .home-pulse-brand{color:#1a2c36}
+html[data-theme="light"] .home-welcome p,html[data-theme="light"] .home-tool-copy small,html[data-theme="light"] .home-feature-card p,html[data-theme="light"] .home-pulse-card p{color:#627580}
+html[data-theme="light"] .home-tool-card,html[data-theme="light"] .home-feature-card,html[data-theme="light"] .home-pulse-card{background:linear-gradient(145deg,#fff,#f0f5f7);border-color:#d8e4e9;box-shadow:0 8px 22px rgba(37,67,81,.06)}
+html[data-theme="light"] .home-quick-compose{background:linear-gradient(120deg,#fff,#eef5f8);border-color:#d5e3e9}
+html[data-theme="light"] .home-compose-prompt{color:#637680}
+html[data-theme="light"] .home-inbox-button{background:#fff;color:#28404c;border-color:#d8e4e9}
+@media(max-width:540px){
+ #home-screen{padding:17px 13px 22px}
+ #home-screen .home-social-shell{gap:19px}
+ .home-tool-grid{grid-template-columns:1fr;gap:8px}
+ .home-tool-card{min-height:65px;padding:10px 12px}
+ .home-lower-grid{grid-template-columns:1fr}
+ .home-feature-card,.home-pulse-card{min-height:145px}
+ .home-welcome h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.home-tool-card{transition:none}}
+</style>
 </head>
 <body><div id="bosley-splash" role="button" tabindex="0" aria-label="Enter Bosley"><div class="bs-inner"><div class="bs-orbit" aria-hidden="true"><span class="bs-orbit-dot"></span><svg class="bs-ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C34 8 18 27 18 52v40c0 5 4 7 8 4l11-9 12 10c3 2 6 2 9-1l2-2 12 8c3 2 6 1 8-2l9-12 8 7c4 3 8 1 8-4V52C102 27 86 8 60 8Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="45" cy="51" rx="7.2" ry="10.2" fill="#050505"/><ellipse cx="75" cy="51" rx="7.2" ry="10.2" fill="#050505"/></svg></div><div class="bs-wordmark">BOSLEY</div><div class="bs-tagline">A quieter way to get things done.</div><div class="bs-meta">VOICE <i></i> MEMORY <i></i> AUTOMATION</div><div class="bs-enter"><span>INITIALISING COMPANION</span><b></b><span>TAP TO ENTER</span></div></div></div><script>
 /* Independent splash failsafe: keep the launch overlay from trapping users if app boot code fails. */
@@ -1458,21 +1524,42 @@ html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#2
  <header class="top"><div class="brand"><strong>BOSLEY</strong><small id="status">● READY</small></div><button id="signin-open" class="signin-shortcut" type="button" aria-label="Open account sign-in" title="Account and sync">Sign in</button><button id="agent-tasks-open" type="button" aria-label="Open agent task workspace" title="Agent task workspace" hidden>☷ Tasks</button><button id="dock-open" aria-label="Open side views" title="Open Workspace, Automation, Appearance and Activity">▤</button><button id="maximize" aria-label="Maximize panel" title="Maximize panel">□</button><button id="collapse" aria-label="Collapse panel">−</button></header>
 
  <section id="home-screen" aria-label="Bosley home">
-  <div class="home-inner">
-   <div class="core-stage">
-    <button type="button" class="core-button" id="home-core" aria-expanded="false" aria-label="Expand Bosley shortcuts">
-     <svg viewBox="0 0 150 180" aria-hidden="true"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="#fff"/><ellipse cx="56" cy="78" rx="10.5" ry="14.5" fill="#050505"/><ellipse cx="94" cy="78" rx="10.5" ry="14.5" fill="#050505"/></svg>
-    </button>
-    <div class="orbit-actions" aria-label="Bosley shortcuts">
-     <button type="button" data-home-view="ws"><span>▤</span>Workspace</button>
-     <button type="button" data-home-view="agents-panel"><span>◈</span>AI Agents</button>
-     <button type="button" data-home-view="automation"><span>⌘</span>Automations</button>
-     <button type="button" data-home-view="learning-studio"><span>▧</span>Learning Studio</button>
-     <button type="button" data-home-view="writing-assist"><span>✎</span>Writing Studio</button>
-     <button type="button" data-home-view="money-learning"><span>◫</span>Trading Dock</button>
-     <button type="button" id="home-chat-open"><span>◉</span>Open Bosley Chat</button>
+  <div class="home-social-shell">
+   <header class="home-welcome">
+    <div class="home-profile-mark" aria-hidden="true"><svg viewBox="0 0 150 180"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="currentColor"/><ellipse cx="56" cy="78" rx="10.5" ry="14.5" fill="#080b0e"/><ellipse cx="94" cy="78" rx="10.5" ry="14.5" fill="#080b0e"/></svg></div>
+    <div class="home-welcome-copy"><span class="home-eyebrow">YOUR BOSLEY SPACE</span><h1>Good to see you.</h1><p>Your ideas, work and next steps — all in one place.</p></div>
+    <button type="button" class="home-inbox-button" id="home-chat-open" aria-label="Open Bosley chat" title="Open Bosley chat">↗</button>
+   </header>
+   <section class="home-quick-compose" aria-label="Start with Bosley">
+    <button type="button" class="home-compose-mark" aria-hidden="true">✦</button>
+    <button type="button" class="home-compose-prompt" id="home-start-chat">What would you like to work on?</button>
+    <button type="button" class="home-compose-send" id="home-start-chat-icon" aria-label="Start a chat">↑</button>
+   </section>
+   <section class="home-section" aria-labelledby="home-tools-title">
+    <div class="home-section-heading"><div><span class="home-eyebrow">YOUR TOOLKIT</span><h2 id="home-tools-title">Pick up where you need to be</h2></div><span class="home-section-note">Explore</span></div>
+    <div class="home-tool-grid">
+     <button type="button" class="home-tool-card home-tool-featured" data-home-view="ws"><span class="home-tool-icon">▤</span><span class="home-tool-copy"><strong>Workspace</strong><small>Your projects and saved work</small></span><span class="home-tool-arrow">↗</span></button>
+     <button type="button" class="home-tool-card" data-home-view="agents-panel"><span class="home-tool-icon">◈</span><span class="home-tool-copy"><strong>AI Agents</strong><small>Delegate a task</small></span><span class="home-tool-arrow">↗</span></button>
+     <button type="button" class="home-tool-card" data-home-view="automation"><span class="home-tool-icon">⌘</span><span class="home-tool-copy"><strong>Automations</strong><small>Make routines easier</small></span><span class="home-tool-arrow">↗</span></button>
+     <button type="button" class="home-tool-card" data-home-view="learning-studio"><span class="home-tool-icon">▧</span><span class="home-tool-copy"><strong>Learning Studio</strong><small>Learn from your materials</small></span><span class="home-tool-arrow">↗</span></button>
+     <button type="button" class="home-tool-card" data-home-view="writing-assist"><span class="home-tool-icon">✎</span><span class="home-tool-copy"><strong>Writing Studio</strong><small>Shape your ideas</small></span><span class="home-tool-arrow">↗</span></button>
+     <button type="button" class="home-tool-card" data-home-view="money-learning"><span class="home-tool-icon">◫</span><span class="home-tool-copy"><strong>Trading Dock</strong><small>Explore your workspace</small></span><span class="home-tool-arrow">↗</span></button>
     </div>
-   </div>
+   </section>
+   <section class="home-lower-grid" aria-label="Your Bosley activity">
+    <article class="home-feature-card">
+     <div class="home-card-topline"><span class="home-eyebrow">A CLEAR NEXT STEP</span><span class="home-card-spark">✦</span></div>
+     <h2>Make a little progress.</h2><p>Turn a thought into a plan, learn something new, or get a task moving with Bosley.</p>
+     <button type="button" class="home-card-action" id="home-plan-open">Open your planner <span>↗</span></button>
+    </article>
+    <article class="home-pulse-card">
+     <div class="home-card-topline"><span class="home-eyebrow">ALWAYS WITHIN REACH</span><span class="home-live-dot" aria-hidden="true"></span></div>
+     <div class="home-pulse-brand"><span>◉</span><strong>BOSLEY PULSE</strong></div>
+     <p>Quick actions when you need them. Your microphone stays off until you choose voice.</p>
+     <button type="button" class="home-card-action" id="home-pulse-open">Open Pulse <span>↗</span></button>
+    </article>
+   </section>
+   <footer class="home-footer"><span>MADE TO MOVE WITH YOU</span><span>BOSLEY · READY</span></footer>
   </div>
  </section>
 
@@ -5479,6 +5566,10 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
  });
  core.addEventListener("click",()=>{const expanded=home.classList.toggle("expanded");core.setAttribute("aria-expanded",String(expanded));});
  document.getElementById("home-chat-open")?.addEventListener("click",showChat);
+ document.getElementById("home-start-chat")?.addEventListener("click",showChat);
+ document.getElementById("home-start-chat-icon")?.addEventListener("click",showChat);
+ document.getElementById("home-plan-open")?.addEventListener("click",()=>{showChat();window.BosleyOpenPanel?.("activity");});
+ document.getElementById("home-pulse-open")?.addEventListener("click",()=>{const trigger=document.querySelector("#bosley-pulse .pulse-trigger");if(trigger)trigger.click();else showChat();});
  document.getElementById("home-screen").querySelectorAll("[data-home-view]").forEach(button=>button.addEventListener("click",()=>{
   const target=button.getAttribute("data-home-view"),dock=document.getElementById("dock-launcher-menu"),item=dock?.querySelector('[data-open-view="'+target+'"]');
   showChat();if(item)item.click();else document.querySelector('[data-open-view="'+target+'"]')?.click();

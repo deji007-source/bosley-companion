@@ -5699,6 +5699,63 @@ body.bosley-home #home-screen .blueprint-shortcut{min-width:82px;min-height:72px
  body.bosley-home #home-screen .blueprint-core{width:clamp(108px,32vw,142px)}
 }
 
+
+/* Single navigation system: compact launcher at the top edge + one right-side drawer. */
+#dock-launcher{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:12px!important;left:auto!important;bottom:auto!important;
+ transform:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;
+ width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ padding:5px!important;border:0!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;
+ z-index:2147483646!important;overflow:visible!important;pointer-events:auto!important;
+}
+#dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{
+ position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;
+ width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:5px!important;
+ border:1px solid #506574!important;border-radius:13px!important;background:rgba(7,13,19,.94)!important;color:#f2f7fa!important;
+ box-shadow:0 5px 18px #0007!important;touch-action:manipulation!important;pointer-events:auto!important;
+}
+#dock-launcher>#dock-menu-toggle .dock-ghost-mascot{width:30px!important;height:34px!important}
+#dock-launcher>#dock-pages-toggle{font-size:22px!important;line-height:1!important}
+#dock-launcher-menu:not([hidden]){
+ position:fixed!important;inset:0 0 0 auto!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+ width:min(340px,88vw)!important;max-width:88vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:calc(env(safe-area-inset-top,0px) + 68px) 14px calc(env(safe-area-inset-bottom,0px) + 18px)!important;
+ border:1px solid #40515d!important;border-right:0!important;border-radius:18px 0 0 18px!important;
+ background:rgba(5,10,15,.985)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;
+ box-shadow:-100vw 0 0 100vw rgba(0,0,0,.58),-18px 0 48px #000b!important;
+ transform:none!important;z-index:2147483647!important;animation:bosley-final-drawer .22s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#dock-launcher-menu[hidden]{display:none!important}
+#dock-launcher-menu [role="menuitem"]{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;
+ min-height:48px!important;height:auto!important;padding:11px 13px!important;margin:0!important;
+ border:0!important;border-bottom:1px solid #ffffff13!important;border-radius:9px!important;
+ background:transparent!important;color:#eef5f8!important;font:500 14px/1.3 system-ui,-apple-system,sans-serif!important;
+ text-align:left!important;white-space:normal!important;touch-action:manipulation!important;
+}
+#dock-launcher-menu [role="menuitem"]:active,#dock-launcher-menu [role="menuitem"]:focus-visible{background:#ffffff14!important;outline:2px solid #8ddcff!important;outline-offset:-2px}
+#dock-pages-toggle[aria-expanded="true"]{border-color:#b4d8e7!important;background:#18303d!important}
+@keyframes bosley-final-drawer{from{opacity:.65;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:760px){
+ #dock-launcher{top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important}
+ #dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+ #dock-launcher-menu:not([hidden]){width:min(330px,88vw)!important;max-width:88vw!important}
+}
+@media(prefers-reduced-motion:reduce){#dock-launcher-menu:not([hidden]){animation:none!important}}
+/* The blueprint is the only homepage; suppress legacy dashboard/header controls there. */
+body.bosley-home #panel>.top{display:none!important}
+body.bosley-home #panel>:not(#home-screen){display:none!important}
+body.bosley-home #home-screen{display:flex!important;position:absolute!important;inset:0!important;padding:14px 10px!important;overflow:hidden!important}
+body.bosley-home #home-screen .blueprint-home{width:100%!important;height:100%!important;min-height:0!important}
+body.bosley-home #home-screen .blueprint-stage{width:min(100%,560px)!important;max-height:min(78dvh,560px)!important}
+body.bosley-home .mode-options,body.bosley-home .chat-options{display:none!important}
+#panel .top #dock-open{display:none!important}
+html[data-theme="light"] #dock-launcher>#dock-menu-toggle,html[data-theme="light"] #dock-launcher>#dock-pages-toggle{background:rgba(248,251,253,.97)!important;color:#203744!important;border-color:#b9cbd5!important}
+html[data-theme="light"] #dock-launcher-menu:not([hidden]){background:rgba(248,251,253,.99)!important;border-color:#c5d5dd!important;box-shadow:-100vw 0 0 100vw rgba(20,35,45,.28),-18px 0 48px #17232c22!important}
+html[data-theme="light"] #dock-launcher-menu [role="menuitem"]{color:#1c303b!important;border-bottom-color:#1b354010!important}
+
 </style>
 <script id="bosley-pulse-controller">
 (()=>{

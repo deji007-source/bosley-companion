@@ -2327,8 +2327,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  window.BosleyOpenPanel=(id)=>show(id);window.BosleyPanelState=()=>({active,open:!dock.hidden});
  async function show(id){
   document.body.classList.remove("bosley-home");
-  const homeScreen=document.getElementById("home-screen");if(homeScreen)homeScreen.hidden=true;
-  document.body.classList.add("panel-open");
+  const homeScreen=document.getElementById("home-screen");if(homeScreen){homeScreen.hidden=true;homeScreen.setAttribute("aria-hidden","true");}
+  document.body.classList.add("bosley-page-open","panel-open");
+  document.getElementById("panel")?.classList.add("bosley-chat-suppressed");
   if(dockMenu)dockMenu.hidden=true;
   dockToggle?.setAttribute("aria-expanded","false");
   const v=views.find(x=>x.panel===id);if(!v){console.warn("Unknown Bosley page requested:",id);return;}
@@ -5554,9 +5555,9 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
  if(!home||!panel||home.dataset.bound==="1")return;home.dataset.bound="1";
  const mobileNav=document.getElementById("bosley-mobile-nav");
  const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
- const showHome=()=>{document.body.classList.remove("bosley-page-open","phone-full-page-view");const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
+ const showHome=()=>{document.body.classList.remove("bosley-page-open","phone-full-page-view","panel-open");document.getElementById("panel")?.classList.remove("bosley-chat-suppressed");if(home){home.hidden=false;home.removeAttribute("aria-hidden");}const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");home?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
  window.BosleyShowHome=showHome;
- const showChat=()=>{document.body.classList.remove("bosley-home","bosley-page-open","phone-full-page-view");const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};\n mobileNav?.addEventListener("click",event=>{
+ const showChat=()=>{document.body.classList.remove("bosley-home","bosley-page-open","phone-full-page-view","panel-open");document.getElementById("panel")?.classList.remove("bosley-chat-suppressed");if(home){home.hidden=true;home.setAttribute("aria-hidden","true");}const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");home?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};\n mobileNav?.addEventListener("click",event=>{
   const button=event.target.closest("[data-bosley-tab]");if(!button)return;
   const tab=button.dataset.bosleyTab;
   if(tab==="home"){showHome();return}
@@ -5567,7 +5568,7 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
   if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
   else document.querySelector('[data-open-view="'+view+'"]')?.click();
  });
- core?.addEventListener("click",()=>{const expanded=blueprint?.classList.toggle("expanded")??false;core.setAttribute("aria-expanded",String(expanded));core.setAttribute("aria-label",expanded?"Hide Bosley shortcuts":"Show Bosley shortcuts");});
+ core?.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const expanded=home?.classList.toggle("expanded")??false;blueprint?.classList.toggle("expanded",expanded);core.setAttribute("aria-expanded",String(expanded));core.setAttribute("aria-label",expanded?"Hide Bosley shortcuts":"Show Bosley shortcuts");});
  document.getElementById("home-chat-open")?.addEventListener("click",showChat);
  document.getElementById("home-chat-shortcut")?.addEventListener("click",showChat);
  document.getElementById("home-start-chat")?.addEventListener("click",showChat);
@@ -5576,7 +5577,6 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
  document.getElementById("home-pulse-open")?.addEventListener("click",()=>{const trigger=document.querySelector("#bosley-pulse .pulse-trigger");if(trigger)trigger.click();else showChat();});
  document.getElementById("home-screen").querySelectorAll("[data-home-view]").forEach(button=>button.addEventListener("click",()=>{
   const target=button.getAttribute("data-home-view"),dock=document.getElementById("dock-launcher-menu"),item=dock?.querySelector('[data-open-view="'+target+'"]');
-  document.body.classList.remove("bosley-home");
   if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(target);
   else document.querySelector("#dock-launcher-menu [data-open-view=\""+target+"\"]")?.click();
  }));
@@ -5718,7 +5718,7 @@ html[data-theme="light"] #dock-launcher>#dock-menu-toggle,html[data-theme="light
 html[data-theme="light"] #dock-launcher-menu:not([hidden]){background:rgba(248,251,253,.99)!important;border-color:#c5d5dd!important;box-shadow:-100vw 0 0 100vw rgba(20,35,45,.28),-18px 0 48px #17232c22!important}
 html[data-theme="light"] #dock-launcher-menu [role="menuitem"]{color:#1c303b!important;border-bottom-color:#1b354010!important}
 
-\n/* Selected page is a destination, never a layer behind chat. */\nbody.bosley-page-open #chat,body.bosley-page-open .chat-tools,body.bosley-page-open #chat-history-panel,body.bosley-page-open .composer,body.bosley-page-open .modebar,body.bosley-page-open .modehint,body.bosley-page-open .image-attachment,body.bosley-page-open .file-attachment{display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;visibility:visible!important;pointer-events:auto!important}\nbody.bosley-page-open #side-dock .dock-tabs{display:none!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\nbody.bosley-page-open #side-dock .dock-body>[hidden]{display:none!important}\n</style>
+\n/* Selected page is a destination, never a layer behind chat. */\nbody.bosley-page-open #chat,body.bosley-page-open .chat-tools,body.bosley-page-open #chat-history-panel,body.bosley-page-open .composer,body.bosley-page-open .modebar,body.bosley-page-open .modehint,body.bosley-page-open .image-attachment,body.bosley-page-open .file-attachment{display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;visibility:visible!important;pointer-events:auto!important}\nbody.bosley-page-open #side-dock .dock-tabs{display:none!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\nbody.bosley-page-open #side-dock .dock-body>[hidden]{display:none!important}\n\n/* Keep the chat shell out of the way whenever a destination page is active. */\nbody.bosley-page-open #panel,body.bosley-page-open #panel>*:not(#side-dock){display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;position:fixed!important;inset:0 0 0 auto!important;width:min(520px,94vw)!important;height:100dvh!important;z-index:2147483645!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\n#home-screen.expanded .blueprint-shortcut{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0) scale(1)!important}\n#home-screen.expanded .blueprint-core{box-shadow:0 0 0 1px rgba(142,190,214,.32),0 0 64px rgba(122,180,207,.3),inset 0 2px 16px rgba(255,255,255,.2)!important}\n</style>
 <script id="bosley-pulse-controller">
 (()=>{
  const root=document.getElementById("bosley-pulse");if(!root||root.dataset.bound)return;root.dataset.bound="1";

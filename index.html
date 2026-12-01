@@ -5554,10 +5554,9 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
  if(!home||!panel||home.dataset.bound==="1")return;home.dataset.bound="1";
  const mobileNav=document.getElementById("bosley-mobile-nav");
  const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
- const showHome=()=>{blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
+ const showHome=()=>{document.body.classList.remove("bosley-page-open","phone-full-page-view");const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
  window.BosleyShowHome=showHome;
- const showChat=()=>{document.body.classList.remove("bosley-home");blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};
- mobileNav?.addEventListener("click",event=>{
+ const showChat=()=>{document.body.classList.remove("bosley-home","bosley-page-open","phone-full-page-view");const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};\n mobileNav?.addEventListener("click",event=>{
   const button=event.target.closest("[data-bosley-tab]");if(!button)return;
   const tab=button.dataset.bosleyTab;
   if(tab==="home"){showHome();return}

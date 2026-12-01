@@ -5506,15 +5506,15 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
 </script>
 <script>
 (()=>{const init=()=>{
- const home=document.getElementById("home-screen"),panel=document.getElementById("panel"),core=document.getElementById("home-core");
+ const home=document.getElementById("home-screen"),blueprint=home?.querySelector(".blueprint-home"),panel=document.getElementById("panel"),core=document.getElementById("home-core");
  // The social-space homepage no longer contains the legacy radial core. Do not let
  // that optional element prevent navigation and homepage actions from binding.
  if(!home||!panel||home.dataset.bound==="1")return;home.dataset.bound="1";
  const mobileNav=document.getElementById("bosley-mobile-nav");
  const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
- const showHome=()=>{home.classList.remove("expanded");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
+ const showHome=()=>{blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
  window.BosleyShowHome=showHome;
- const showChat=()=>{document.body.classList.remove("bosley-home");home.classList.remove("expanded");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};
+ const showChat=()=>{document.body.classList.remove("bosley-home");blueprint?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};
  mobileNav?.addEventListener("click",event=>{
   const button=event.target.closest("[data-bosley-tab]");if(!button)return;
   const tab=button.dataset.bosleyTab;
@@ -5526,7 +5526,7 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
   if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
   else document.querySelector('[data-open-view="'+view+'"]')?.click();
  });
- core?.addEventListener("click",()=>{const expanded=home.classList.toggle("expanded");core.setAttribute("aria-expanded",String(expanded));core.setAttribute("aria-label",expanded?"Hide Bosley shortcuts":"Show Bosley shortcuts");});
+ core?.addEventListener("click",()=>{const expanded=blueprint?.classList.toggle("expanded")??false;core.setAttribute("aria-expanded",String(expanded));core.setAttribute("aria-label",expanded?"Hide Bosley shortcuts":"Show Bosley shortcuts");});
  document.getElementById("home-chat-open")?.addEventListener("click",showChat);
  document.getElementById("home-chat-shortcut")?.addEventListener("click",showChat);
  document.getElementById("home-start-chat")?.addEventListener("click",showChat);

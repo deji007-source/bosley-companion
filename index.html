@@ -2338,6 +2338,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   // Windows floating-window bridge: a pending native request must never block
   // page navigation. Selecting an already-open page must keep it open.
   if(active==="universal-input")window.Capacitor?.Plugins?.BosleyOverlay?.setWritingBulbActive?.({active:false});
+  document.body.classList.add("bosley-page-open");
   if(["android","ios"].includes(window.Capacitor?.getPlatform?.())){document.body.classList.add("phone-full-page-view");const back=dock.querySelector("#dock-close");if(back){back.textContent="← Back to chat";back.setAttribute("aria-label","Back to chat");back.title="Return to chat"}}
   dock.hidden=false;dock.removeAttribute("hidden");dock.style.setProperty("display","flex","important");dock.style.setProperty("visibility","visible","important");dock.style.setProperty("pointer-events","auto","important");active=id;
   if(id==="universal-input")window.Capacitor?.Plugins?.BosleyOverlay?.setWritingBulbActive?.({active:true});
@@ -2409,7 +2410,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const stopDrag=event=>{if(!dragState||event.pointerId!==dragState.pointerId)return;dragState=null;dock.classList.remove("is-dragging");try{const rect=dock.getBoundingClientRect();localStorage.setItem("bosley-side-dock-position",JSON.stringify({left:Math.round(rect.left),top:Math.round(rect.top)}))}catch{}};
   handle?.addEventListener("pointerup",stopDrag);handle?.addEventListener("pointercancel",stopDrag);
  }
- document.getElementById("dock-close")?.addEventListener("click",()=>{document.body.classList.remove("phone-full-page-view");dock.hidden=true;dock.style.removeProperty("display");dock.style.removeProperty("visibility");dock.style.removeProperty("pointer-events");active="";for(const v of views){const b=document.getElementById(v.button);if(b)b.setAttribute("aria-expanded","false")}tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))});
+ document.getElementById("dock-close")?.addEventListener("click",()=>{document.body.classList.remove("bosley-page-open");document.body.classList.remove("phone-full-page-view");dock.hidden=true;dock.style.removeProperty("display");dock.style.removeProperty("visibility");dock.style.removeProperty("pointer-events");active="";for(const v of views){const b=document.getElementById(v.button);if(b)b.setAttribute("aria-expanded","false")}tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))});
  if(floatingView&&views.some(v=>v.panel===floatingView)){dock.hidden=false;requestAnimationFrame(()=>show(floatingView));document.getElementById("dock-close")?.addEventListener("click",()=>window.BosleyDesktop?.request({action:"close_floating_view"}));}
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dock.hidden){document.body.classList.remove("phone-full-page-view");dock.hidden=true;active="";tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))}});
 })();
@@ -5561,9 +5562,9 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
   const tab=button.dataset.bosleyTab;
   if(tab==="home"){showHome();return}
   if(tab==="chat"){showChat();return}
-  if(tab==="more"){showChat();setMobileTab("more");document.getElementById("dock-open")?.click();return}
+  if(tab==="more"){setMobileTab("more");document.getElementById("dock-open")?.click();return}
   const view=tab==="workspace"?"ws":"automation";
-  showChat();setMobileTab(tab);
+  setMobileTab(tab);
   if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
   else document.querySelector('[data-open-view="'+view+'"]')?.click();
  });
@@ -5718,7 +5719,7 @@ html[data-theme="light"] #dock-launcher>#dock-menu-toggle,html[data-theme="light
 html[data-theme="light"] #dock-launcher-menu:not([hidden]){background:rgba(248,251,253,.99)!important;border-color:#c5d5dd!important;box-shadow:-100vw 0 0 100vw rgba(20,35,45,.28),-18px 0 48px #17232c22!important}
 html[data-theme="light"] #dock-launcher-menu [role="menuitem"]{color:#1c303b!important;border-bottom-color:#1b354010!important}
 
-</style>
+\n/* Selected page is a destination, never a layer behind chat. */\nbody.bosley-page-open #chat,body.bosley-page-open .chat-tools,body.bosley-page-open #chat-history-panel,body.bosley-page-open .composer,body.bosley-page-open .modebar,body.bosley-page-open .modehint,body.bosley-page-open .image-attachment,body.bosley-page-open .file-attachment{display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;visibility:visible!important;pointer-events:auto!important}\nbody.bosley-page-open #side-dock .dock-tabs{display:none!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\nbody.bosley-page-open #side-dock .dock-body>[hidden]{display:none!important}\n</style>
 <script id="bosley-pulse-controller">
 (()=>{
  const root=document.getElementById("bosley-pulse");if(!root||root.dataset.bound)return;root.dataset.bound="1";

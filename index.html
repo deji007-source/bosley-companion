@@ -3,11 +3,8 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{font-family:Manrope,system-ui,sans-serif;color:#f5f5f5;background:#000;--mute:#8a8a8a;--line:#262626;--px:0;--py:0;--es:1}
-/* Exact monochrome light-mode inverse. A difference-blend white overlay inverts
-   every rendered RGB value without changing layout, fixed positioning or charts. */
-body::after{content:"";display:none;position:fixed;inset:0;z-index:2147483647;background:#fff;mix-blend-mode:difference;pointer-events:none}
+/* Theme is applied with real component palettes below; no filter or blend-mode inversion. */
 html[data-theme="light"]{color-scheme:light}
-html[data-theme="light"] body::after{display:block}
 
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#000}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
@@ -276,6 +273,7 @@ html.widget-mode .workspace,html.widget-mode .automation{max-height:38%}
 }
 #side-dock .dock-body>#skills-panel:not([hidden]){width:100%;margin:0;padding:0;border:0}
 #side-dock .dock-body>.automation:not([hidden]){width:100%;margin:0;padding:14px;border:0;border-radius:0}
+#side-dock .dock-body>#learning-studio:not([hidden]){display:block!important;max-height:none!important;min-height:100%;height:auto;overflow:visible;flex:1 1 auto;width:100%;margin:0;padding:0;border:0}
 /* ---- detachable side views: keep the conversation panel uncluttered ---- */
 #side-dock{position:fixed;z-index:2147482990;top:12px;left:calc(50% + 230px);width:min(330px,calc(100vw - 470px));height:min(620px,calc(100dvh - 24px));min-width:260px;display:flex;flex-direction:column;border:1px solid #292929;border-radius:16px;background:#050505;box-shadow:0 18px 60px #000b;overflow:hidden;color:#f5f5f5}
 #side-dock[hidden]{display:none!important}
@@ -967,6 +965,133 @@ body.desktop-floating-view #side-dock .dock-body #automation-skill-options{
  body.desktop-floating-view #side-dock .dock-body .bue-editor{min-height:200px!important}
 }
 
+
+/* Bosley radial command home: seven equal angular positions around the core. */
+#home-screen{display:none;position:absolute;inset:58px 0 0;z-index:4;overflow:auto;align-items:center;justify-content:center;padding:18px 12px;background:#030609;isolation:isolate}
+#home-screen::before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background-image:linear-gradient(rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(rgba(117,157,180,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.13) 1px,transparent 1px);background-size:36px 36px,36px 36px,9px 9px,9px 9px;background-position:center}
+body.bosley-home #home-screen{display:flex}
+body.bosley-home #panel{position:fixed}
+body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
+#home-screen .home-inner{width:min(100%,560px);display:flex;align-items:center;justify-content:center}
+#home-screen .core-stage{position:relative;width:min(94vw,450px);height:min(94vw,450px);min-height:340px;display:grid;place-items:center}
+#home-screen .core-button{position:relative;z-index:2;width:126px;height:126px;border:1px solid #b9d0dc;border-radius:50%;background:radial-gradient(circle at 50% 30%,#252d33,#070a0d 76%);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(142,190,214,.2),0 0 48px rgba(122,180,207,.2),inset 0 2px 16px rgba(255,255,255,.16);transition:transform .3s,box-shadow .3s}
+#home-screen .core-button:active{transform:scale(.95)}
+#home-screen .core-button svg{width:52px;height:62px}
+#home-screen .orbit-actions{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+#home-screen .orbit-actions button{position:absolute;left:50%;top:50%;width:92px;min-height:64px;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;border:1px solid #587181;border-radius:14px;background:rgba(5,12,17,.97);color:#f2f8fb;padding:7px 5px;font-size:10px;font-weight:700;box-shadow:0 7px 22px #0008;transition:transform .48s cubic-bezier(.16,1,.3,1),opacity .25s,border-color .2s,background .2s}
+#home-screen .orbit-actions button span{display:block;margin-bottom:3px;font-size:18px}
+#home-screen .orbit-actions button:hover{border-color:#d3e7f1;background:#10202a}
+#home-screen.expanded .core-button{box-shadow:0 0 0 1px rgba(142,190,214,.32),0 0 64px rgba(122,180,207,.3),inset 0 2px 16px rgba(255,255,255,.2)}
+#home-screen.expanded .orbit-actions button{opacity:1;pointer-events:auto}
+#home-screen.expanded .orbit-actions button:nth-child(1){transform:translate(-50%,-50%) translate(0,-166px)}
+#home-screen.expanded .orbit-actions button:nth-child(2){transform:translate(-50%,-50%) translate(130px,-103px)}
+#home-screen.expanded .orbit-actions button:nth-child(3){transform:translate(-50%,-50%) translate(162px,52px)}
+#home-screen.expanded .orbit-actions button:nth-child(4){transform:translate(-50%,-50%) translate(72px,149px)}
+#home-screen.expanded .orbit-actions button:nth-child(5){transform:translate(-50%,-50%) translate(-72px,149px)}
+#home-screen.expanded .orbit-actions button:nth-child(6){transform:translate(-50%,-50%) translate(-162px,52px)}
+#home-screen.expanded .orbit-actions button:nth-child(7){transform:translate(-50%,-50%) translate(-130px,-103px)}
+@media(max-width:430px){#home-screen .core-stage{width:94vw;height:94vw;min-height:320px}#home-screen .core-button{width:116px;height:116px}#home-screen .orbit-actions button{width:78px;min-height:58px;font-size:9px;padding:6px 3px}#home-screen .orbit-actions button span{font-size:17px;margin-bottom:2px}
+#home-screen.expanded .orbit-actions button:nth-child(1){transform:translate(-50%,-50%) translate(0,-140px)}
+#home-screen.expanded .orbit-actions button:nth-child(2){transform:translate(-50%,-50%) translate(109px,-87px)}
+#home-screen.expanded .orbit-actions button:nth-child(3){transform:translate(-50%,-50%) translate(136px,44px)}
+#home-screen.expanded .orbit-actions button:nth-child(4){transform:translate(-50%,-50%) translate(61px,126px)}
+#home-screen.expanded .orbit-actions button:nth-child(5){transform:translate(-50%,-50%) translate(-61px,126px)}
+#home-screen.expanded .orbit-actions button:nth-child(6){transform:translate(-50%,-50%) translate(-136px,44px)}
+#home-screen.expanded .orbit-actions button:nth-child(7){transform:translate(-50%,-50%) translate(-109px,-87px)}}
+@media(prefers-reduced-motion:reduce){#home-screen *{transition:none!important}}
+
+/* Native light palette: explicit surfaces, typography, borders and controls. */
+html[data-theme="light"]{background:#f5f7f8;color:#17212a;--mute:#66727c;--line:#d5dde2;color-scheme:light}
+html[data-theme="light"] body{background:#f5f7f8;color:#17212a}
+html[data-theme="light"] .panel{background:#f8fafb;border-color:#cbd5dc;color:#17212a;box-shadow:0 18px 60px #1b2b3818}
+html[data-theme="light"] .top{background:linear-gradient(180deg,#fff,#edf2f5);border-color:#d5dde2;color:#17212a}
+html[data-theme="light"] .top button,html[data-theme="light"] button:not(.core-button){color:#24323c}
+html[data-theme="light"] .chat,html[data-theme="light"] .workspace,html[data-theme="light"] .dock-body,html[data-theme="light"] .side-dock{background:#f7f9fa;color:#17212a}
+html[data-theme="light"] .composer,html[data-theme="light"] .chat-history-panel,html[data-theme="light"] .chat-history-item,html[data-theme="light"] .chat-history-panel input{background:#fff;color:#17212a;border-color:#d5dde2}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{background:#fff!important;color:#17212a!important;border-color:#cbd5dc!important}
+html[data-theme="light"] .msg:not(.you):not(.sys) p{color:#27343d}
+html[data-theme="light"] .msg.you p{background:#e8f0f5;color:#17212a;box-shadow:none}
+html[data-theme="light"] .chat-tools button,html[data-theme="light"] .chat-history-head button{background:#fff;color:#34434d;border-color:#d5dde2}
+html[data-theme="light"] .mute,html[data-theme="light"] .top small{color:#66727c}
+html[data-theme="light"] .card,html[data-theme="light"] .workspace>section,html[data-theme="light"] .workspace article,html[data-theme="light"] .dock-card{background:#fff;color:#17212a;border-color:#d5dde2}
+html[data-theme="light"] .primary{background:#17212a;color:#fff!important;border-color:#17212a}
+html[data-theme="light"] .link{color:#36576b}
+html[data-theme="light"] #home-screen{background:#f5f8fa}
+html[data-theme="light"] #home-screen::before{opacity:.7;background-image:linear-gradient(rgba(66,103,125,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(66,103,125,.16) 1px,transparent 1px),linear-gradient(rgba(66,103,125,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(66,103,125,.07) 1px,transparent 1px)}
+html[data-theme="light"] #home-screen .core-button{background:radial-gradient(circle at 50% 30%,#fff,#dce5ea 78%);border-color:#8fa2ad;color:#101820;box-shadow:0 8px 32px #293e4b20,inset 0 2px 12px #fff}
+html[data-theme="light"] #home-screen .orbit-actions button{background:#fff;color:#17212a;border-color:#b7c5cd;box-shadow:0 6px 20px #273a461c}
+html[data-theme="light"] #home-screen .orbit-actions button:hover{background:#edf3f6;border-color:#708b9b}
+
+/* Focused, contemporary chat layout: conversation first, secondary controls tucked away. */
+.chat-options{flex:0 0 auto;position:relative;margin:4px 14px 0;z-index:12}
+.chat-options>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;min-width:76px;padding:5px 9px;border:0;border-radius:8px;background:transparent;color:#858585;font-size:10px;cursor:pointer;list-style:none}
+.chat-options>summary::-webkit-details-marker{display:none}
+.chat-options>summary:hover,.chat-options[open]>summary{background:#141414;color:#eee}
+.options-chevron{font-size:13px;transition:transform .16s ease}
+.chat-options[open] .options-chevron{transform:rotate(180deg)}
+.mode-options .modebar{margin:5px 0 0;padding:3px;border:0;border-radius:10px;background:#101010;max-width:420px}
+.mode-options .modebar button{padding:7px 10px;font-size:11px}
+.mode-options .modehint{margin:5px 3px 2px;min-height:0;font-size:10px}
+.history-options{margin:2px 14px 4px}
+.history-options .chat-tools{margin:5px 0 0;padding:0;gap:8px;flex-wrap:wrap}
+.history-options .chat-tools button{border:0;border-radius:8px;background:#141414;padding:8px 10px;font:11px Manrope,system-ui,sans-serif;color:#ccc}
+.history-options .chat-tools button:hover{background:#222;color:#fff}
+.history-options .chat-tools span{flex:1 1 100%;margin:0;font-size:9px}
+.history-options .chat-history-panel{margin:7px 0 0;padding:10px;border:0;border-radius:12px;background:#101010;max-height:230px}
+.history-options .chat-history-panel input{border:0;border-radius:8px;background:#080808}
+.history-options .chat-history-item{border:0;background:#171717}
+.history-options .chat-history-item:hover,.history-options .chat-history-item[aria-current="true"]{background:#222}
+.panel:has(#chat:not([hidden])) .top{border-bottom-color:transparent}
+.chat{padding:18px clamp(16px,4vw,42px) 22px}
+.msg{margin-bottom:17px;line-height:1.65}
+.msg.bosley{max-width:min(760px,96%);padding:0;border:0;border-radius:0;background:transparent}
+.msg.bosley b{display:none}
+.msg.bosley p{color:#e7e7e7!important;font-weight:450}
+.msg.you{max-width:min(680px,88%);margin-left:auto}
+.msg.you p{padding:10px 15px;border:0!important;border-radius:18px 18px 5px 18px!important;background:#202020!important;box-shadow:none!important}
+.msg.sys{border:0;border-left:2px solid #444;border-radius:0;background:transparent}
+.composer{margin:4px clamp(12px,3vw,28px) 10px;padding:7px 9px;border:1px solid #292929;border-radius:24px;background:#111;box-shadow:none}
+.composer:focus-within{border-color:#555;box-shadow:0 0 0 3px #ffffff08}
+.composer #plus{border:0;background:#202020}
+.composer #mic,.composer #camera,.composer #screen{border:0;background:transparent}
+.composer #send{background:#f2f2f2;color:#050505}
+.chat-jump{border:0;background:#252525;box-shadow:none}
+@media(max-width:520px){
+ .chat-options{margin:3px 11px 0}
+ .history-options{margin:2px 11px 4px}
+ .chat{padding:14px 14px 18px}
+ .msg{font-size:14px;margin-bottom:15px}
+ .msg.you{max-width:92%}
+ .composer{margin:3px 10px 8px}
+}
+
+
+/* Clean, conversation-first chat layout: remove nested panel chrome and reclaim vertical space. */
+#chat-screen,#chat-view,.chat-shell{border:0!important;box-shadow:none!important;background:transparent}
+.panel:has(#chat){border-radius:20px}
+.panel .chat{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:18px clamp(14px,3vw,30px)!important;gap:14px;scrollbar-width:thin}
+.panel .chat-tools{padding:5px 18px 2px!important;border:0!important;background:transparent!important}
+.panel .chat-tools span{display:none!important}
+.panel .chat-tools button{border:0!important;background:transparent!important;border-radius:999px!important;color:var(--mute,#9299a2)!important;padding:6px 10px!important;font:inherit!important;font-size:12px!important}
+.panel .chat-tools button:hover{background:#ffffff0c!important;color:var(--text,#fff)!important}
+.panel .chat-history-panel{margin:4px 18px 8px!important;border:1px solid #ffffff12!important;border-radius:14px!important;background:#ffffff06!important;box-shadow:none!important}
+.panel .modebar{margin:8px 18px 0!important;padding:3px!important;border:0!important;border-radius:999px!important;background:#ffffff08!important;gap:3px!important}
+.panel .modebar button{border:0!important;border-radius:999px!important;font-size:11px!important;padding:7px 10px!important}
+.panel .modebar button.on{background:#ffffff16!important;box-shadow:none!important}
+.panel .modehint{margin:4px 22px 0!important;min-height:0!important;font-size:11px!important;opacity:.7}
+.panel .composer{margin:8px 18px 14px!important;border:1px solid #ffffff18!important;border-radius:24px!important;background:#ffffff08!important;box-shadow:none!important;padding:6px!important;min-height:54px}
+.panel .composer:focus-within{border-color:#ffffff35!important;box-shadow:0 0 0 3px #ffffff08!important}
+.panel .composer #in{font-size:14px!important}
+.panel .composer button{border:0!important;border-radius:50%!important}
+.panel .top{border-bottom:0!important}
+@media(max-width:600px){
+ .panel .chat{padding:14px 12px!important;gap:12px}
+ .panel .chat-tools{padding:3px 12px 0!important}
+ .panel .chat-history-panel{margin:4px 12px 6px!important}
+ .panel .modebar{margin:6px 12px 0!important}
+ .panel .composer{margin:6px 12px 10px!important}
+}
+
 </style><style>
 /* Detached Windows views must occupy the Electron client area edge-to-edge. */
 html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0}
@@ -1294,6 +1419,145 @@ body.desktop-floating-view .stage,body.desktop-floating-view .panel,body.desktop
 #dock-launcher-menu button,#dock-menu-toggle,.launch{touch-action:manipulation}
 @media(prefers-reduced-motion:no-preference){#dock-launcher>#dock-menu-toggle:hover{transform:translateY(-2px)}}
 </style>
+<style id="bosley-pulse-styles">
+#bosley-pulse{position:fixed;z-index:2147482500;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(410px,calc(100vw - 24px));font-family:Manrope,system-ui,sans-serif;color:#f7fbff;pointer-events:none}
+#bosley-pulse *{box-sizing:border-box}
+#bosley-pulse .pulse-shell{pointer-events:auto;border:1px solid #657783;border-radius:24px;background:linear-gradient(145deg,#111a20f5,#05080cf7 72%);box-shadow:0 18px 55px #000b,0 0 0 1px #ffffff12,inset 0 1px #ffffff20;overflow:hidden;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:border-radius .22s ease,box-shadow .22s ease}
+#bosley-pulse .pulse-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:7px 13px;border:0;background:transparent;color:inherit;text-align:left}
+#bosley-pulse .pulse-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #91aab8;border-radius:11px;background:radial-gradient(circle at 50% 25%,#344b59,#0b1116 75%);font-size:17px}
+#bosley-pulse .pulse-name{font:700 11px "DM Mono",monospace;letter-spacing:.16em}
+#bosley-pulse .pulse-state{margin-left:auto;color:#9aabb5;font:9px "DM Mono",monospace;letter-spacing:.08em}
+#bosley-pulse .pulse-chevron{color:#b9c9d1;font-size:16px;transition:transform .2s}
+#bosley-pulse[data-open="true"] .pulse-chevron{transform:rotate(180deg)}
+#bosley-pulse .pulse-body{display:none;padding:0 13px 13px}
+#bosley-pulse[data-open="true"] .pulse-body{display:block;animation:pulse-in .22s ease-out}
+#bosley-pulse .pulse-prompt{margin:0 0 10px;color:#c4d0d7;font-size:11px}
+#bosley-pulse .pulse-entry{display:flex;gap:7px;padding:5px;border:1px solid #43535e;border-radius:14px;background:#03070bd9}
+#bosley-pulse .pulse-entry input{min-width:0;flex:1;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;padding:9px 8px;font-size:13px}
+#bosley-pulse .pulse-entry input::placeholder{color:#8c9ba4}
+#bosley-pulse .pulse-entry button{width:38px;border:1px solid #91aab8;border-radius:10px;background:#eaf4fa;color:#0a151c;font-weight:800}
+#bosley-pulse .pulse-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
+#bosley-pulse .pulse-action{min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #35444d;border-radius:12px;background:#ffffff08;color:#e6edf1;font-size:10px}
+#bosley-pulse .pulse-action:active{background:#ffffff18;transform:scale(.97)}
+#bosley-pulse .pulse-action span:first-child{font-size:17px}
+#bosley-pulse .pulse-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:#82929c;font:9px "DM Mono",monospace}
+#bosley-pulse .pulse-foot button{border:0;background:transparent;color:#b9d8e8;font:inherit}
+#bosley-pulse .pulse-privacy{opacity:.9}
+html[data-theme="light"] #bosley-pulse .pulse-shell{background:linear-gradient(145deg,#f9fcffed,#e9f1f6f5);color:#182b36;border-color:#91aab8;box-shadow:0 18px 45px #19334430,inset 0 1px #fff}
+html[data-theme="light"] #bosley-pulse .pulse-state,html[data-theme="light"] #bosley-pulse .pulse-prompt,html[data-theme="light"] #bosley-pulse .pulse-foot{color:#526873}
+html[data-theme="light"] #bosley-pulse .pulse-entry{background:#fff;border-color:#a9bbc5}
+html[data-theme="light"] #bosley-pulse .pulse-entry input{color:#182b36!important}
+html[data-theme="light"] #bosley-pulse .pulse-action{background:#fff;border-color:#b7c6ce;color:#203640}
+@keyframes pulse-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#bosley-pulse *{animation:none!important;transition:none!important}}
+@media(min-width:700px){#bosley-pulse{left:auto;right:24px;bottom:24px;transform:none;width:360px}}
+</style>
+
+<style id="bosley-pulse-web-disabled">/* Pulse is a native companion on supported desktop/mobile builds, not a permanent web dock. */
+#bosley-pulse{display:none!important}
+</style>
+
+<style id="bosley-modern-social-polish">
+/* Modern Bosley finish: retain the blueprint identity, soften the interaction surfaces. */
+:root{--bosley-accent:#8fc5dc;--bosley-accent-soft:rgba(143,197,220,.13);--bosley-surface:rgba(15,19,24,.92)}
+.panel{border-radius:26px;border-color:rgba(143,197,220,.22);box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 50px rgba(66,148,180,.08)}
+.top{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.modebar{border-radius:16px;background:rgba(10,13,17,.88);border-color:rgba(143,197,220,.16);padding:5px;gap:6px}
+.modebar button{border-radius:12px;min-height:40px;font-size:11px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.modebar button.on{background:linear-gradient(135deg,#eaf4f8,#c9e0eb);color:#101820;border-color:transparent;box-shadow:0 5px 18px rgba(104,165,190,.14)}
+.chat{scroll-padding-bottom:20px}
+.chat>.msg{margin:10px 14px;animation:bosley-message-in .24s cubic-bezier(.2,.75,.25,1) both}
+.chat>.msg p{border-radius:18px!important;padding:13px 15px!important;line-height:1.55!important;letter-spacing:-.012em;box-shadow:0 7px 24px rgba(0,0,0,.18)}
+.chat>.msg:not(.you):not(.sys) p{background:linear-gradient(145deg,rgba(20,26,33,.98),rgba(12,16,22,.98));border:1px solid rgba(143,197,220,.13);color:#eef4f7}
+.chat>.msg.you p{background:linear-gradient(135deg,#183441,#122631)!important;border:1px solid rgba(143,197,220,.22);color:#f5fbff}
+.chat>.msg.sys p{border-radius:12px!important}
+.composer{border-radius:24px!important;border-color:rgba(143,197,220,.24)!important;background:rgba(8,11,15,.94)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06)!important;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:rgba(143,197,220,.62)!important;box-shadow:0 0 0 4px rgba(143,197,220,.08),0 12px 36px rgba(0,0,0,.3)!important}
+.composer #in{line-height:1.5}
+.chat-tools button,.chat-history-head button,.toggle,.chat-history-item{border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
+button{ -webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+#home-screen .core-button{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+#home-screen .orbit-actions button{border-radius:17px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:11px}
+#home-screen .orbit-actions button span{color:var(--bosley-accent)}
+#side-dock{border-radius:22px;border-color:rgba(143,197,220,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@keyframes bosley-message-in{from{opacity:0;transform:translateY(7px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+html[data-theme="light"] .chat>.msg:not(.you):not(.sys) p{background:linear-gradient(145deg,#fff,#f2f6f8)!important;color:#24333d!important;border-color:#dce5ea!important}
+html[data-theme="light"] .chat>.msg.you p{background:linear-gradient(135deg,#dcecf3,#eaf3f7)!important;color:#17232c!important;border-color:#d1e2ea!important}
+html[data-theme="light"] .composer{background:rgba(255,255,255,.96)!important;border-color:#d5e0e6!important}
+html[data-theme="light"] .modebar{background:#edf2f5!important;border-color:#d7e0e5!important}
+html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#263e4b,#152a35)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.chat>.msg{animation:none!important}.panel,.modebar button,.composer,#home-screen .core-button{transition:none!important}}
+</style>
+
+<style id="bosley-instagram-inspired-mobile-navigation">
+/* Mobile-first, thumb-reachable navigation inspired by modern social app ergonomics. */
+#bosley-mobile-nav{display:none}
+@media(max-width:700px){
+ #bosley-mobile-nav{display:flex;position:relative;z-index:8;flex:0 0 auto;align-items:stretch;justify-content:space-around;gap:3px;width:100%;padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px));margin:0;border-top:1px solid rgba(143,197,220,.14);background:rgba(7,10,14,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+ #bosley-mobile-nav button{appearance:none;display:flex;flex:1 1 20%;min-width:0;min-height:49px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:1px solid transparent;border-radius:13px;background:transparent;color:#91a1aa;touch-action:manipulation;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+ #bosley-mobile-nav button span{font-size:19px;line-height:1.1;font-weight:600}
+ #bosley-mobile-nav button small{font:500 9px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.015em}
+ #bosley-mobile-nav button[aria-current="page"]{background:rgba(143,197,220,.11);border-color:rgba(143,197,220,.18);color:#e9f6fc}
+ #bosley-mobile-nav button:active{transform:scale(.96)}
+ #bosley-mobile-nav button:focus-visible{outline:2px solid #9bd2e8;outline-offset:2px}
+ #panel .bottom{padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ html[data-theme="light"] #bosley-mobile-nav{background:rgba(249,252,253,.96);border-top-color:#dbe5ea}
+ html[data-theme="light"] #bosley-mobile-nav button{color:#667780}
+ html[data-theme="light"] #bosley-mobile-nav button[aria-current="page"]{background:#e7f1f6;border-color:#cfdee6;color:#17313e}
+}
+@media(prefers-reduced-motion:reduce){#bosley-mobile-nav button{transition:none}}
+</style>
+
+<style id="bosley-social-space-home">
+/* Optimised return to Bosley's original blueprint command-home. */
+#home-screen{display:none;position:absolute;inset:58px 0 0;z-index:4;overflow:auto;align-items:center;justify-content:center;padding:20px 16px 28px;background:#05090e;isolation:isolate}
+body.bosley-home #home-screen{display:flex}
+body.bosley-home #panel{position:fixed}
+body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
+#home-screen::before{content:"";position:fixed;inset:58px 0 0;z-index:-1;pointer-events:none;opacity:.82;background-image:linear-gradient(rgba(139,190,216,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(139,190,216,.34) 1px,transparent 1px),linear-gradient(rgba(139,190,216,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(139,190,216,.14) 1px,transparent 1px);background-size:72px 72px,72px 72px,12px 12px,12px 12px;background-position:center}
+.blueprint-home{width:min(100%,700px);min-height:min(690px,calc(100dvh - 115px));display:flex;align-items:center;justify-content:center;margin:auto}
+.blueprint-home-heading{padding:8px 8px 0;text-align:center}
+.blueprint-kicker{color:#a8d2e4;font:700 10px ui-monospace,monospace;letter-spacing:.2em}
+.blueprint-home-heading p{margin:8px 0 0;color:#8195a1;font:400 12px system-ui,sans-serif;letter-spacing:.02em}
+.blueprint-stage{position:relative;display:grid;width:min(100%,590px);aspect-ratio:1/1;max-height:570px;margin:auto;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center;gap:clamp(5px,2vw,18px)}
+.blueprint-shortcut{position:relative;z-index:1;display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(12px) scale(.78);min-width:88px;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid rgba(133,184,209,.22);border-radius:18px;background:linear-gradient(145deg,rgba(15,25,33,.95),rgba(6,12,18,.96));color:#d6e8f0;box-shadow:0 8px 24px rgba(0,0,0,.28);font:600 10px system-ui,sans-serif;transition:transform .18s,border-color .18s,background .18s}
+.blueprint-home.expanded .blueprint-shortcut{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.blueprint-home.expanded .shortcut-workspace{transition-delay:.02s}.blueprint-home.expanded .shortcut-agents{transition-delay:.05s}.blueprint-home.expanded .shortcut-automation{transition-delay:.08s}.blueprint-home.expanded .shortcut-learning{transition-delay:.11s}.blueprint-home.expanded .shortcut-writing{transition-delay:.14s}.blueprint-home.expanded .shortcut-trading{transition-delay:.17s}.blueprint-home.expanded .shortcut-chat{transition-delay:.2s}
+.blueprint-shortcut:hover{transform:translateY(-3px);border-color:rgba(169,218,240,.65);background:rgba(20,39,51,.98)}
+.shortcut-icon{display:grid;width:31px;height:31px;place-items:center;border:1px solid rgba(142,196,220,.22);border-radius:11px;background:rgba(113,171,198,.1);color:#b6dbea;font-size:17px}
+.shortcut-workspace{grid-area:1/1}.shortcut-agents{grid-area:1/3}.shortcut-automation{grid-area:2/1}.shortcut-learning{grid-area:2/3}.shortcut-writing{grid-area:3/1}.shortcut-trading{grid-area:3/3}.shortcut-chat{grid-area:3/2}
+.blueprint-core{grid-area:2/2;position:relative;z-index:2;display:flex;width:clamp(124px,25vw,190px);aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1.5px solid #b9d9e7;border-radius:50%;background:radial-gradient(circle at 35% 24%,#253541,#101820 64%,#070c11);color:#f4fbff;box-shadow:0 0 0 5px rgba(146,199,221,.055),0 0 35px rgba(92,166,196,.18),inset 0 1px 0 #ffffff30;transition:transform .2s,box-shadow .2s}
+.blueprint-core:hover{transform:scale(1.035);box-shadow:0 0 0 7px rgba(146,199,221,.08),0 0 48px rgba(92,166,196,.28)}
+.blueprint-core svg{width:34%;height:40%}
+.blueprint-ghost-eye{transform-box:fill-box;transform-origin:center;animation:blueprint-ghost-blink 5.4s ease-in-out infinite}
+.blueprint-ghost-eye:nth-of-type(2){animation-delay:.08s}
+@keyframes blueprint-ghost-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+.blueprint-home-footer{display:flex;align-items:center;justify-content:space-between;padding:0 8px 5px;color:#718996;font:600 9px ui-monospace,monospace;letter-spacing:.15em}
+.blueprint-home-footer button{padding:9px 13px;border:1px solid rgba(137,187,210,.25);border-radius:12px;background:rgba(13,25,33,.9);color:#c6e3ef;font:600 11px system-ui,sans-serif}
+.blueprint-home-footer button span{margin-left:8px}
+html[data-theme="light"] #home-screen{background:#edf4f7}
+html[data-theme="light"] #home-screen::before{opacity:.78;background-image:linear-gradient(rgba(58,106,132,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.18) 1px,transparent 1px),linear-gradient(rgba(58,106,132,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.07) 1px,transparent 1px)}
+html[data-theme="light"] .blueprint-kicker{color:#315f75}
+html[data-theme="light"] .blueprint-home-heading p,html[data-theme="light"] .blueprint-home-footer{color:#637985}
+html[data-theme="light"] .blueprint-shortcut{background:linear-gradient(145deg,#fff,#edf4f7);color:#1b303b;border-color:#c8d9e1;box-shadow:0 7px 20px rgba(34,70,88,.08)}
+html[data-theme="light"] .shortcut-icon{color:#315e73;background:#eaf3f7;border-color:#c8dce5}
+html[data-theme="light"] .blueprint-core{background:radial-gradient(circle at 35% 24%,#fff,#dceaf0 68%,#c8dce5);color:#16303e;border-color:#789eaf}
+html[data-theme="light"] .blueprint-core svg ellipse{fill:#edf4f7}
+html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23485b;border-color:#c4d8e2}
+@media(max-width:540px){
+ #home-screen{padding:16px 12px 22px}
+ .blueprint-home{min-height:calc(100dvh - 112px)}
+ .blueprint-stage{width:100%;aspect-ratio:1/1;max-height:480px;gap:4px}
+ .blueprint-shortcut{min-width:76px;min-height:70px;padding:7px 5px;border-radius:15px;font-size:9px}
+ .shortcut-icon{width:29px;height:29px}
+ .blueprint-core{width:clamp(112px,34vw,150px)}
+ .blueprint-home-heading p{font-size:11px}
+}
+@media(max-height:650px) and (min-width:541px){.blueprint-home{min-height:520px}.blueprint-stage{max-height:420px}}
+@media(prefers-reduced-motion:reduce){.blueprint-shortcut,.blueprint-core{transition:none}.blueprint-ghost-eye{animation:none}}
+</style>
+<style id="bosley-no-bottom-navigation">#bosley-mobile-nav{display:none!important}</style>
 </head>
 <body><div id="bosley-splash" role="button" tabindex="0" aria-label="Enter Bosley"><div class="bs-inner"><div class="bs-orbit" aria-hidden="true"><span class="bs-orbit-dot"></span><svg class="bs-ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C34 8 18 27 18 52v40c0 5 4 7 8 4l11-9 12 10c3 2 6 2 9-1l2-2 12 8c3 2 6 1 8-2l9-12 8 7c4 3 8 1 8-4V52C102 27 86 8 60 8Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="45" cy="51" rx="7.2" ry="10.2" fill="#050505"/><ellipse cx="75" cy="51" rx="7.2" ry="10.2" fill="#050505"/></svg></div><div class="bs-wordmark">BOSLEY</div><div class="bs-tagline">A quieter way to get things done.</div><div class="bs-meta">VOICE <i></i> MEMORY <i></i> AUTOMATION</div><div class="bs-enter"><span>INITIALISING COMPANION</span><b></b><span>TAP TO ENTER</span></div></div></div><script>
 /* Independent splash failsafe: keep the launch overlay from trapping users if app boot code fails. */
@@ -1313,6 +1577,24 @@ body.desktop-floating-view .stage,body.desktop-floating-view .panel,body.desktop
 </svg></button></main>
 <section class="panel" id="panel" hidden aria-label="Bosley Companion">
  <header class="top"><div class="brand"><strong>BOSLEY</strong><small id="status">● READY</small></div><button id="signin-open" class="signin-shortcut" type="button" aria-label="Open account sign-in" title="Account and sync">Sign in</button><button id="agent-tasks-open" type="button" aria-label="Open agent task workspace" title="Agent task workspace" hidden>☷ Tasks</button><button id="dock-open" aria-label="Open side views" title="Open Workspace, Automation, Appearance and Activity">▤</button><button id="maximize" aria-label="Maximize panel" title="Maximize panel">□</button><button id="collapse" aria-label="Collapse panel">−</button></header>
+
+ <section id="home-screen" aria-label="Bosley home">
+  <div class="blueprint-home">
+   <div class="blueprint-stage" aria-label="Bosley shortcuts">
+    <button type="button" class="blueprint-shortcut shortcut-workspace" data-home-view="ws"><span class="shortcut-icon">▤</span><span>Workspace</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-agents" data-home-view="agents-panel"><span class="shortcut-icon">◈</span><span>AI Agents</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-automation" data-home-view="automation"><span class="shortcut-icon">⌘</span><span>Automations</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-learning" data-home-view="learning-studio"><span class="shortcut-icon">▧</span><span>Learning</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-writing" data-home-view="writing-assist"><span class="shortcut-icon">✎</span><span>Writing</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-trading" data-home-view="money-learning"><span class="shortcut-icon">◫</span><span>Trading</span></button>
+    <button type="button" class="blueprint-shortcut shortcut-chat" id="home-chat-shortcut"><span class="shortcut-icon">◉</span><span>Chat</span></button>
+    <button type="button" class="blueprint-core" id="home-core" aria-label="Show Bosley shortcuts" aria-expanded="false">
+     <svg viewBox="0 0 150 180" aria-hidden="true"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="currentColor"/><ellipse class="blueprint-ghost-eye" cx="56" cy="78" rx="10.5" ry="14.5" fill="#05080b"/><ellipse class="blueprint-ghost-eye" cx="94" cy="78" rx="10.5" ry="14.5" fill="#05080b"/></svg>
+    </button>
+   </div>
+  </div>
+ </section>
+
  <section id="agent-task-workspace" class="agent-task-workspace" hidden aria-label="Agent task workspace">
 <header class="agent-task-head"><div><strong>AGENT WORKSPACE</strong><small>Private tasks for your Bosley account</small></div><button type="button" id="agent-task-refresh">↻ Refresh</button><button type="button" id="agent-task-close">← Back to chat</button></header>
 <p id="agent-task-notice" class="agent-task-notice" role="status" aria-live="polite">Loading tasks…</p>
@@ -1323,14 +1605,15 @@ body.desktop-floating-view .stage,body.desktop-floating-view .panel,body.desktop
   <div class="remote-mode-copy"><strong>REMOTE MODE</strong><span>Route voice and typed commands to Windows</span><small id="remote-mode-status" role="status" aria-live="polite">Checking Windows connection…</small></div>
   <div class="remote-mode-actions"><button type="button" id="remote-mode-refresh" aria-label="Check Windows connection" title="Check connection">↻</button><button type="button" id="remote-mode-toggle" class="remote-mode-toggle" aria-pressed="false">OFF</button></div>
  </section>
- <nav class="modebar" id="voicemodes" aria-label="Assistant mode">
-  <button type="button" class="on" data-mode="agent" aria-pressed="true">◈ Agent</button>
-  <button type="button" data-mode="dictate" aria-pressed="false">≋ Dictate</button>
-  <button type="button" data-mode="edit" aria-pressed="false">✳ Edit</button>
- </nav>
-
- 
- <p class="modehint" id="modehint" aria-live="polite">Speak a request and Bosley will respond in chat.</p>
+ <details class="chat-options mode-options">
+  <summary aria-label="Assistant modes and chat options"><span>Mode</span><span class="options-chevron">⌄</span></summary>
+  <nav class="modebar" id="voicemodes" aria-label="Assistant mode">
+   <button type="button" class="on" data-mode="agent" aria-pressed="true">◈ Agent</button>
+   <button type="button" data-mode="dictate" aria-pressed="false">≋ Dictate</button>
+   <button type="button" data-mode="edit" aria-pressed="false">✳ Edit</button>
+  </nav>
+  <p class="modehint" id="modehint" aria-live="polite">Speak a request and Bosley will respond in chat.</p>
+ </details>
  <button class="toggle" id="wstoggle" aria-expanded="false">▤ <b>Jarvis Workspace</b><span id="wsmeta">SIGN IN</span></button>
  <section class="workspace" id="ws" hidden></section>
  <button class="toggle" id="facetoggle" aria-expanded="false">◉ <b>Appearance</b><span>FACE SETTINGS</span></button>
@@ -1345,7 +1628,7 @@ body.desktop-floating-view .stage,body.desktop-floating-view .panel,body.desktop
   </div>
   <form class="form" id="faceform">
    <label class="mute" for="bosley-theme-mode">Interface colour mode</label>
-   <select id="bosley-theme-mode"><option value="dark">Dark mode</option><option value="light">Light mode · exact colour inverse</option></select>
+   <select id="bosley-theme-mode"><option value="dark">Dark mode</option><option value="light">Light mode · soft paper palette</option></select>
 
    <label class="mute" for="facepreset">Face preset</label>
    <select id="facepreset"><option value="incognito">Incognito (signature)</option><option value="calm">Calm</option><option value="alert">Alert</option></select>
@@ -1389,18 +1672,40 @@ body.desktop-floating-view .stage,body.desktop-floating-view .panel,body.desktop
  <input id="brain-cloud-search" maxlength="120" placeholder="Search your cloud knowledge…" aria-label="Search cloud knowledge">
  <div id="brain-cloud-items" class="items"></div>
 </section><h3 style="margin-top:14px">Local knowledge graph</h3><p class="mute">Explore links between your saved tasks, memories and workflows. This index is generated on this device and is not uploaded.</p><input id="knowledge-search" maxlength="120" placeholder="Search linked items…" aria-label="Search knowledge graph"><p class="status" id="knowledge-status" aria-live="polite">Local index ready.</p><div id="knowledge-items" class="items"></div><div class="actions"><button type="button" id="memoryclear">Clear saved memory</button><button type="button" id="activityclear">Clear activity log</button></div></section>
- <div class="chat-tools"><button type="button" id="chat-history-toggle" aria-expanded="false">◷ Chat history</button><button type="button" id="chat-new">＋ New chat</button><span id="chat-history-status">Saved conversations are kept in your account.</span></div><section id="chat-history-panel" class="chat-history-panel" hidden><div class="chat-history-head"><strong>Saved conversations</strong><button type="button" id="chat-history-close">×</button></div><input id="chat-history-search" type="search" maxlength="100" placeholder="Search conversations…" aria-label="Search conversations"><div id="chat-history-items" class="chat-history-items"></div></section><section class="chat" id="chat" role="log" aria-live="off"><button type="button" class="chat-jump" id="chat-jump-latest" aria-label="Jump to latest message" title="Jump to latest message" hidden>↓</button></section>
+ <details class="chat-options history-options">
+  <summary aria-label="Chat history and conversation actions"><span>More</span><span class="options-chevron">⌄</span></summary>
+  <div class="chat-tools"><button type="button" id="chat-history-toggle" aria-expanded="false">◷ Chat history</button><button type="button" id="chat-new">＋ New chat</button><span id="chat-history-status">Saved conversations are kept in your account.</span></div>
+  <section id="chat-history-panel" class="chat-history-panel" hidden><div class="chat-history-head"><strong>Saved conversations</strong><button type="button" id="chat-history-close">×</button></div><input id="chat-history-search" type="search" maxlength="100" placeholder="Search conversations…" aria-label="Search conversations"><div id="chat-history-items" class="chat-history-items"></div></section>
+ </details><section class="chat" id="chat" role="log" aria-live="off"><button type="button" class="chat-jump" id="chat-jump-latest" aria-label="Jump to latest message" title="Jump to latest message" hidden>↓</button></section>
  <div class="image-attachment" id="imageattachment" hidden><img id="imagepreview" alt="Image ready to send to Bosley"><div><strong>Image attached</strong><small>Sent only when you press send</small></div><button type="button" id="removeimage" aria-label="Remove attached image">×</button></div><div class="file-attachment" id="file-attachment" hidden><strong id="file-attachment-label">Files attached</strong><button type="button" id="remove-files" aria-label="Remove attached files">×</button></div><input id="file-input" type="file" accept="image/*,.txt,.md,.json,.csv,.log,.xml,.yaml,.yml,.html,.css,.js,.ts" multiple hidden><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><div class="attach-menu" id="attach-menu" role="menu" aria-label="Add to message" hidden><button type="button" id="attach-files" role="menuitem"><span>＋</span> Photos &amp; files</button><button type="button" id="camera" role="menuitem"><span>▧</span> Take a photo</button><button type="button" id="screen" role="menuitem" hidden><span>▣</span> Capture screen</button><button type="button" id="attach-workspace" role="menuitem"><span>▤</span> Open workspace</button><button type="button" id="attach-automation" role="menuitem"><span>✦</span> Open AI agents &amp; automations</button><button type="button" id="attach-skills" role="menuitem"><span>✳</span> Open skills</button></div><form class="composer" id="form"><button type="button" id="plus" aria-label="Open attachments and tools" aria-expanded="false" title="Add files or tools">+</button><button type="button" id="mic" aria-label="Start voice input" title="Voice input">🎙</button><input id="in" placeholder="Message Bosley…" autocomplete="off" maxlength="2000" aria-label="Message"><button id="send" aria-label="Send message">↑</button></form>
- <footer class="bottom"><span>CTRL/ALT+SHIFT+B</span><span><button id="stop" hidden>■ STOP</button><button id="voice">VOICE ON</button><button type="button" id="live-talk-start" title="Start a live voice conversation">◉ LIVE TALK</button><button id="new">NEW CHAT</button></span></footer>
+<footer class="bottom"><span>CTRL/ALT+SHIFT+B</span><span><button id="stop" hidden>■ STOP</button><button id="voice">VOICE ON</button><button type="button" id="live-talk-start" title="Start a live voice conversation">◉ LIVE TALK</button><button id="new">NEW CHAT</button></span></footer>
 </section>
 
 
-<nav id="dock-launcher" aria-label="Bosley workspace menu"><button type="button" id="dock-menu-toggle" aria-expanded="false" aria-controls="dock-launcher-menu" aria-label="Open Bosley tools" title="Open Bosley tools"><svg class="dock-ghost-mascot" viewBox="0 0 150 180" role="img" aria-label="Bosley white ghost with blinking black eyes"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="#fff" stroke="#101820" stroke-width="4" stroke-linejoin="round"/><ellipse class="dock-ghost-eye" cx="56" cy="78" rx="10.5" ry="14.5"/><ellipse class="dock-ghost-eye" cx="94" cy="78" rx="10.5" ry="14.5"/></svg></button><div id="dock-launcher-menu" hidden role="menu" aria-label="Bosley pages"><button type="button" role="menuitem" data-open-view="money-learning">Trading Dock</button><button type="button" role="menuitem" data-open-view="lovable-bosley">Bosley Builder</button><button type="button" role="menuitem" data-open-view="ws">Workspace</button><button type="button" role="menuitem" data-open-view="facepanel">Appearance</button><button type="button" role="menuitem" data-open-view="agents-panel">AI Agents</button><button type="button" role="menuitem" data-open-view="automation">Automation</button><button type="button" role="menuitem" data-open-view="activity">Activity & Planner</button><button type="button" role="menuitem" data-open-view="skills-panel">Skills</button><button type="button" role="menuitem" data-open-view="bosley-search">Bosley Search</button><button type="button" role="menuitem" data-open-view="control-centre">Control Centre</button><button type="button" role="menuitem" data-open-view="universal-input">Universal Input</button><button type="button" role="menuitem" data-open-view="writing-assist">Writing Studio</button><button type="button" role="menuitem" data-review-composer>Review chat draft</button></div></nav>
+<aside id="bosley-pulse" data-open="false" aria-label="Bosley Pulse quick assistant">
+ <div class="pulse-shell">
+  <button class="pulse-trigger" type="button" aria-expanded="false" aria-controls="bosley-pulse-body">
+   <span class="pulse-mark" aria-hidden="true">◉</span><span class="pulse-name">BOSLEY PULSE</span><span class="pulse-state">STANDBY · TAP TO ACT</span><span class="pulse-chevron" aria-hidden="true">⌃</span>
+  </button>
+  <div class="pulse-body" id="bosley-pulse-body">
+   <p class="pulse-prompt">What should we take care of?</p>
+   <form class="pulse-entry" id="bosley-pulse-form"><input id="bosley-pulse-input" maxlength="2000" autocomplete="off" placeholder="Ask, launch, create, or resume…" aria-label="Tell Bosley what to do"><button type="submit" aria-label="Send to Bosley">↑</button></form>
+   <div class="pulse-actions">
+    <button class="pulse-action" type="button" data-pulse-action="chat"><span>✦</span><span>Chat</span></button>
+    <button class="pulse-action" type="button" data-pulse-action="voice"><span>🎙</span><span>Voice</span></button>
+    <button class="pulse-action" type="button" data-pulse-action="automation"><span>⌘</span><span>Automate</span></button>
+    <button class="pulse-action" type="button" data-pulse-action="resume"><span>↗</span><span>Resume</span></button>
+   </div>
+   <div class="pulse-foot"><span class="pulse-privacy">MIC OFF UNTIL YOU TAP VOICE</span><button type="button" data-pulse-action="home">OPEN FULL BOSLEY ↗</button></div>
+  </div>
+ </div>
+</aside>
+<nav id="dock-launcher" aria-label="Bosley workspace menu"><button type="button" id="dock-menu-toggle" aria-expanded="false" aria-controls="panel" aria-label="Open Bosley Home" title="Open Bosley Home"><svg class="dock-ghost-mascot" viewBox="0 0 150 180" role="img" aria-label="Bosley white ghost with blinking black eyes"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="#fff" stroke="#101820" stroke-width="4" stroke-linejoin="round"/><ellipse class="dock-ghost-eye" cx="56" cy="78" rx="10.5" ry="14.5"/><ellipse class="dock-ghost-eye" cx="94" cy="78" rx="10.5" ry="14.5"/></svg></button><button type="button" id="dock-pages-toggle" aria-expanded="false" aria-controls="dock-launcher-menu" aria-label="Open workspace pages" title="Open workspace pages">⋯</button><div id="dock-launcher-menu" hidden role="menu" aria-label="Bosley pages"><button type="button" role="menuitem" data-open-view="money-learning">Trading Dock</button><button type="button" role="menuitem" data-open-view="lovable-bosley">Bosley Builder</button><button type="button" role="menuitem" data-open-view="ws">Workspace</button><button type="button" role="menuitem" data-open-view="facepanel">Appearance</button><button type="button" role="menuitem" data-open-view="agents-panel">AI Agents</button><button type="button" role="menuitem" data-open-view="automation">Automation</button><button type="button" role="menuitem" data-open-view="activity">Activity & Planner</button><button type="button" role="menuitem" data-open-view="skills-panel">Skills</button><button type="button" role="menuitem" data-open-view="bosley-search">Bosley Search</button><button type="button" role="menuitem" data-open-view="control-centre">Control Centre</button><button type="button" role="menuitem" data-open-view="universal-input">Universal Input</button><button type="button" role="menuitem" data-open-view="writing-assist">Writing Studio</button><button type="button" role="menuitem" data-open-view="learning-studio">Learning Studio</button><button type="button" role="menuitem" data-review-composer>Review chat draft</button></div></nav>
 <aside id="side-dock" hidden aria-label="Bosley side views"><header class="dock-head"><span class="dock-title">BOSLEY WORKSPACE</span><button class="dock-close" id="dock-close" aria-label="Close side views">×</button></header><nav class="dock-tabs" id="dock-tabs" aria-label="Workspace views"></nav><div class="dock-body" id="dock-body"></div></aside>
 <section class="workspace" id="agents-panel" hidden></section><section class="workspace" id="money-learning" hidden></section>
 <section class="workspace" id="skills-panel" hidden></section>
 <section class="workspace" id="lovable-bosley" hidden></section>
-<section class="workspace" id="bosley-search" hidden></section><section class="workspace" id="control-centre" hidden></section><section class="workspace" id="universal-input" hidden></section><section class="workspace" id="writing-assist" hidden></section>
+<section class="workspace" id="bosley-search" hidden></section><section class="workspace" id="control-centre" hidden></section><section class="workspace" id="universal-input" hidden></section><section class="workspace" id="writing-assist" hidden></section><section class="workspace" id="learning-studio" hidden></section>
 <div class="sr" id="live" aria-live="polite"></div>
 </div>
 
@@ -1477,7 +1782,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   appearance:()=>initFaceSettings(),
   agents:()=>drawAgents(),
   automation:()=>drawAutomation(),
-  activity:()=>renderActivity(),
+  activity:()=>{if(typeof window.BosleyRenderActivity!=="function")throw new Error("Activity renderer has not finished initializing. Retry in a moment.");return window.BosleyRenderActivity()},
   skills:()=>renderBosleySkills(),
   search:()=>renderBosleySearch(),
   control:()=>renderBosleyControlCentre(),
@@ -1865,6 +2170,82 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
  }
 
+ 
+ function renderLearningStudio(){
+  const panel=document.getElementById("learning-studio");
+  if(!panel)throw Error("Learning Studio page is missing.");
+  const db=window.__bosleySupabaseClient;
+  if(!db)throw Error("Bosley account service is unavailable.");
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if(panel.dataset.learningReady!=="true"){
+   panel.innerHTML='<style>.learning-studio{display:grid;gap:14px;color:#eee}.learning-card{border:1px solid #303030;border-radius:13px;background:#090909;padding:13px}.learning-card h3{margin:0 0 5px;font-size:13px}.learning-card p{margin:0 0 10px;color:#999;font-size:10px;line-height:1.5}.learning-row{display:flex;gap:7px;flex-wrap:wrap}.learning-row input[type=text],.learning-row input:not([type]),.learning-card textarea{min-width:0;flex:1;padding:9px 10px;border:1px solid #333;border-radius:8px;background:#050505;color:#eee;font-size:11px}.learning-card input[type=file]{width:100%;margin:8px 0;color:#aaa;font-size:10px}.learning-action{padding:9px 11px;border:1px solid #444;border-radius:8px;background:#171717;color:#eee;font-size:10px;font-weight:700}.learning-action.primary{background:#f5f5f5;color:#000;border:0}.learning-status{min-height:16px;margin-top:8px;color:#aaa;font-size:10px;white-space:pre-wrap}.learning-list{display:grid;gap:7px;margin-top:9px}.learning-doc{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #292929;border-radius:8px;background:#050505}.learning-doc main{flex:1;min-width:0}.learning-doc strong{display:block;font-size:11px;overflow-wrap:anywhere}.learning-doc small{color:#888;font-size:9px}.learning-doc button{border:1px solid #444;border-radius:7px;background:#111;color:#ccc;padding:6px 8px;font-size:9px}.learning-match{margin-top:8px;padding:9px;border-left:2px solid #777;background:#101010;border-radius:0 8px 8px 0}.learning-match strong{display:block;margin-bottom:4px;font-size:10px}.learning-match p{margin:0;color:#ccc;font-size:10px;white-space:pre-wrap}.learning-video{display:grid;gap:7px;margin-top:10px}.learning-video iframe{width:100%;aspect-ratio:16/9;border:1px solid #333;border-radius:9px;background:#000}.learning-video a{color:#ddd;font-size:10px}.learning-empty{color:#777;font-size:10px;padding:8px 0}</style><div class="learning-studio"><div class="learning-card"><h3>Your learning library</h3><p>Upload class notes, textbooks, PDFs or Word documents. Bosley extracts the text, indexes it privately to your account and can use it when answering your questions.</p><input id="learning-file" type="file" accept=".pdf,.docx,.txt,.md,.csv,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown,text/csv,application/rtf"><div class="learning-row"><button class="learning-action primary" id="learning-upload">Upload and understand</button><button class="learning-action" id="learning-refresh">Refresh library</button></div><div class="learning-status" id="learning-upload-status" role="status"></div><div class="learning-list" id="learning-documents"><div class="learning-empty">Loading your documents…</div></div></div><div class="learning-card"><h3>Ask your materials</h3><p>Ask a question about your uploaded material. Bosley will retrieve relevant passages and use them as reference in the conversation too.</p><div class="learning-row"><input id="learning-question" type="text" placeholder="What does chapter 3 explain?"><button class="learning-action primary" id="learning-ask">Find in documents</button></div><div class="learning-status" id="learning-answer-status" role="status"></div><div id="learning-matches"></div></div><div class="learning-card"><h3>Watch and learn</h3><p>Search for educational videos and watch them here while keeping your study notes nearby.</p><div class="learning-row"><input id="learning-video-query" type="text" placeholder="Search a topic, e.g. photosynthesis"><button class="learning-action primary" id="learning-video-search">Find videos</button></div><div class="learning-status" id="learning-video-status" role="status"></div><div id="learning-videos"></div></div></div>';
+   panel.dataset.learningReady="true";
+  }
+  const byId=id=>panel.querySelector("#"+id);
+  const status=(id,message)=>{const el=byId(id);if(el)el.textContent=message||""};
+  const getSession=async()=>{const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session)throw new Error("Sign in to use your private learning library.");return data.session};
+  const invoke=async(payload)=>{const session=await getSession();const response=await fetch("https://ywwfqisbmlkjcfoqehph.supabase.co/functions/v1/learning-assistant",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Learning service request failed.");return data};
+  async function extractText(file){
+   const name=file.name.toLowerCase();
+   if(name.endsWith(".txt")||name.endsWith(".md")||name.endsWith(".csv"))return await file.text();
+   if(name.endsWith(".rtf"))return (await file.text()).replace(/\\'[0-9a-f]{2}/gi," ").replace(/\\[a-z]+-?\\d* ?/gi," ").replace(/[{}]/g," ").replace(/\\\\/g," ").replace(/\s+/g," ").trim();
+   if(name.endsWith(".pdf")){
+    const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+    const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;let pages=[];
+    for(let p=1;p<=Math.min(pdf.numPages,80);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();pages.push(content.items.map(item=>item.str||"").join(" "));}
+    return pages.join("\n\n");
+   }
+   if(name.endsWith(".docx")){
+    const mammoth=await import("https://cdn.jsdelivr.net/npm/mammoth@1.9.0/+esm");
+    const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value||"";
+   }
+   throw new Error("Supported formats are PDF, DOCX, TXT, Markdown, CSV and RTF.");
+  }
+  async function loadDocuments(){
+   const list=byId("learning-documents");if(!list)return;
+   try{const session=await getSession();const {data,error}=await db.from("learning_documents").select("id,title,file_name,status,created_at,updated_at").eq("user_id",session.user.id).order("updated_at",{ascending:false}).limit(100);if(error)throw error;
+    list.innerHTML=(data||[]).length?(data||[]).map(doc=>'<div class="learning-doc" data-document-id="'+esc(doc.id)+'"><main><strong>'+esc(doc.title)+'</strong><small>'+esc(doc.file_name)+' · '+esc(doc.status)+'</small></main><button type="button" data-learning-delete="'+esc(doc.id)+'">Remove</button></div>').join(""):'<div class="learning-empty">No documents yet. Upload your first set of notes above.</div>';
+   }catch(error){list.innerHTML='<div class="learning-empty">'+esc(error.message||"Could not load documents.")+'</div>';}
+  }
+  async function uploadDocument(){
+   const file=byId("learning-file")?.files?.[0];if(!file){status("learning-upload-status","Choose a document first.");return;}
+   if(file.size>25*1024*1024){status("learning-upload-status","This file is over the 25 MB limit.");return;}
+   const button=byId("learning-upload");button.disabled=true;
+   try{
+    status("learning-upload-status","Extracting document text…");const text=await extractText(file);
+    if(!text.trim())throw new Error("No selectable text was found. Scanned PDFs need OCR before they can be understood.");
+    if(text.length>500000)throw new Error("This document contains more than 500 KB of extracted text. Split it into smaller files.");
+    const session=await getSession();const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=session.user.id+"/"+crypto.randomUUID()+"-"+safeName;
+    status("learning-upload-status","Uploading your private document…");
+    const {error:uploadError}=await db.storage.from("bosley-learning").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(uploadError)throw uploadError;
+    status("learning-upload-status","Indexing the document for Bosley…");
+    await invoke({action:"ingest",title:file.name.replace(/\\.[^.]+$/,""),file_name:file.name,mime_type:file.type||"application/octet-stream",storage_path:path,extracted_text:text});
+    status("learning-upload-status","Document uploaded and understood. You can now ask Bosley about it.");
+    byId("learning-file").value="";await loadDocuments();
+   }catch(error){status("learning-upload-status",error.message||"Document upload failed.");}
+   finally{button.disabled=false;}
+  }
+  async function askDocuments(){
+   const query=byId("learning-question")?.value?.trim();if(!query){status("learning-answer-status","Enter a question first.");return;}
+   const button=byId("learning-ask");button.disabled=true;
+   try{status("learning-answer-status","Searching your uploaded material…");const data=await invoke({action:"search",query});const matches=data.matches||[];byId("learning-matches").innerHTML=matches.length?matches.map((match,index)=>'<div class="learning-match"><strong>'+esc((index+1)+". "+(match.document?.title||match.document?.file_name||"Uploaded document"))+'</strong><p>'+esc(match.content||"")+'</p></div>').join(""):'<div class="learning-empty">No matching passages found. Try different wording or upload the relevant chapter.</div>';status("learning-answer-status",matches.length?"Found "+matches.length+" relevant passages. Ask the same question in chat for a full explanation using your library.":"No matching document passages.");}
+   catch(error){status("learning-answer-status",error.message||"Document search failed.");}finally{button.disabled=false;}
+  }
+  async function searchVideos(){
+   const query=byId("learning-video-query")?.value?.trim();if(!query){status("learning-video-status","Enter a topic first.");return;}
+   const button=byId("learning-video-search");button.disabled=true;
+   try{status("learning-video-status","Finding educational videos…");const data=await invoke({action:"videos",query});const videos=data.videos||[];byId("learning-videos").innerHTML=videos.length?videos.map((video,index)=>'<div class="learning-match"><strong>'+esc(video.title)+'</strong><p>'+esc(video.channel)+' · '+esc(video.description).slice(0,300)+'</p><div class="learning-video"><iframe title="'+esc(video.title)+'" src="'+esc(video.embed_url)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="'+esc(video.watch_url)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>').join(""):'<div class="learning-empty">No embeddable educational videos were found for that topic.</div>';status("learning-video-status","Found "+videos.length+" videos.");}
+   catch(error){status("learning-video-status",error.message||"Video search failed.");}finally{button.disabled=false;}
+  }
+  panel.querySelector("#learning-upload")?.addEventListener("click",uploadDocument);
+  panel.querySelector("#learning-refresh")?.addEventListener("click",loadDocuments);
+  panel.querySelector("#learning-ask")?.addEventListener("click",askDocuments);
+  panel.querySelector("#learning-video-search")?.addEventListener("click",searchVideos);
+  panel.querySelector("#learning-documents")?.addEventListener("click",async event=>{const button=event.target.closest("[data-learning-delete]");if(!button)return;button.disabled=true;try{const session=await getSession();const {data:doc,error}=await db.from("learning_documents").select("id,storage_path").eq("id",button.dataset.learningDelete).eq("user_id",session.user.id).single();if(error)throw error;const {error:removeError}=await db.storage.from("bosley-learning").remove([doc.storage_path]);if(removeError)throw removeError;const {error:deleteError}=await db.from("learning_documents").delete().eq("id",doc.id).eq("user_id",session.user.id);if(deleteError)throw deleteError;await loadDocuments();}catch(error){status("learning-upload-status",error.message||"Could not remove document.");button.disabled=false;}});
+  loadDocuments();
+ }
+
  const views=[
   {button:"wstoggle",panel:"ws",label:"Workspace",init:()=>{const r=window.BosleyPanelRenderers?.workspace;if(typeof r!=="function")throw Error("Workspace renderer is not connected to the dock.");const result=r();return Promise.resolve(result).then(()=>{const panel=document.getElementById("ws");if(!panel)throw Error("Workspace container is missing.");if(!panel.textContent.trim())drawWs();return undefined})}},
   {button:"facetoggle",panel:"facepanel",label:"Appearance",init:()=>{const r=window.BosleyPanelRenderers?.appearance;if(typeof r!=="function")throw Error("Appearance renderer is not connected to the dock.");return r()}},
@@ -1877,63 +2258,66 @@ document.addEventListener("DOMContentLoaded",()=>{
   {button:"",panel:"control-centre",label:"Control Centre",init:()=>window.BosleyPanelRenderers?.control?.()},
   {button:"",panel:"universal-input",label:"Universal Input",init:()=>{const r=window.BosleyPanelRenderers?.universalInput;if(typeof r!=="function")throw Error("Universal Input renderer is unavailable.");return r()}},
   {button:"",panel:"writing-assist",label:"Writing Assist",init:()=>{const r=window.BosleyPanelRenderers?.writingAssist;if(typeof r!=="function")throw Error("Writing Studio renderer is unavailable.");return r()}},
+  {button:"",panel:"learning-studio",label:"Learning Studio",init:()=>renderLearningStudio()},
   {button:"",panel:"money-learning",label:"Trading Dock",init:()=>renderTradingLab()}
  ];
  if(floatingView){const title=dock.querySelector(".dock-title");const selected=views.find(v=>v.panel===floatingView);if(title&&selected)title.textContent="BOSLEY · "+selected.label.toUpperCase();}
  let active="";
  for(const v of views){const b=v.button?document.getElementById(v.button):null,p=document.getElementById(v.panel);if(!p)continue;const tab=document.createElement("button");tab.type="button";tab.textContent=v.label;tab.dataset.view=v.panel;tab.setAttribute("aria-controls",v.panel);tabs.appendChild(tab);body.appendChild(p);p.hidden=true;if(b){b.hidden=true;b.setAttribute("aria-expanded","false")}tab.addEventListener("click",()=>show(v.panel));}
  const floatingLauncher=document.getElementById("dock-launcher");if(floatingLauncher&&floatingLauncher.parentElement!==document.body)document.body.appendChild(floatingLauncher);
- const dockMenu=document.getElementById("dock-launcher-menu"),dockToggle=document.getElementById("dock-menu-toggle");
- const dockMenuStyle=document.createElement("style");dockMenuStyle.textContent="#dock-launcher-menu{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:2px!important;min-width:190px!important;max-width:min(240px,calc(100vw - 76px))!important;padding:7px!important}#dock-launcher-menu[hidden]{display:none!important}#dock-launcher-menu [role=menuitem]{display:block!important;width:100%!important;min-height:36px!important;height:auto!important;padding:8px 10px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#eee!important;font:500 13px/1.25 system-ui!important;text-align:left!important;white-space:normal!important}#dock-launcher-menu [role=menuitem]:focus-visible,#dock-launcher-menu [role=menuitem]:active{background:#1b2930!important;outline:1px solid #54788a!important}";dockMenuStyle.textContent+="#dock-launcher-menu{display:flex!important;flex-direction:column!important;align-items:stretch!important;grid-template-columns:none!important;width:min(176px,calc(100vw - 76px))!important;max-height:min(54dvh,360px)!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;gap:2px!important;padding:5px!important;background:#07090c!important;backdrop-filter:none!important;isolation:isolate!important;z-index:2147483647!important;pointer-events:auto!important;box-shadow:0 16px 44px #000!important}#dock-launcher-menu[hidden]{display:none!important}#dock-launcher-menu button{display:block!important;width:100%!important;height:32px!important;min-height:32px!important;padding:5px 8px!important;font-size:11px!important;background:#11161b!important;color:#f3f5f7!important;pointer-events:auto!important;touch-action:manipulation!important}#dock-launcher-menu button::after{content:none!important}#dock-launcher{z-index:2147483646!important;isolation:isolate!important;pointer-events:auto!important}#dock-menu-toggle{touch-action:manipulation!important;pointer-events:auto!important}";document.head.appendChild(dockMenuStyle);
- // One authoritative launcher router. A completed native click is the single activation
- // path for mouse, touch and keyboard; never also activate on pointerup.
- let dockClickGuardAt=0;
- window.addEventListener("click",event=>{
-  const target=event.target instanceof Element?event.target:null;
-  if(!target)return;
-  const toggle=target.closest("#dock-menu-toggle");
-  const item=target.closest("#dock-launcher-menu [data-open-view],#dock-launcher-menu [data-review-composer]");
-  if(toggle){
-   event.preventDefault();event.stopImmediatePropagation();
-   dockClickGuardAt=Date.now();
-   if(dockMenu){dockMenu.hidden=!dockMenu.hidden;toggle.setAttribute("aria-expanded",String(!dockMenu.hidden));}
-   return;
-  }
-  if(item){
-   event.preventDefault();event.stopImmediatePropagation();
-   dockClickGuardAt=Date.now();
-   const id=item.dataset.openView;
+ const dockMenu=document.getElementById("dock-launcher-menu"),dockToggle=document.getElementById("dock-pages-toggle");
+ // Bind Home directly to the visible ghost button. Do not depend on delegated
+ // window routing: embedded Android WebViews can swallow/reorder that event.
+ const homeGhost=document.getElementById("dock-menu-toggle");
+ if(homeGhost&&!homeGhost.dataset.homeBound){
+  homeGhost.dataset.homeBound="1";
+  homeGhost.addEventListener("click",event=>{
+   event.preventDefault();event.stopPropagation();
+   const panel=document.getElementById("panel"),home=document.getElementById("home-screen");
+   if(!panel)return;
+   panel.hidden=false;panel.removeAttribute("hidden");
+   panel.style.display="flex";panel.style.visibility="visible";panel.style.opacity="1";
+   panel.style.pointerEvents="auto";panel.style.zIndex="2147483001";
+   document.body.classList.add("panel-open","bosley-home");
+   if(home){home.hidden=false;home.style.display="flex";}
    if(dockMenu)dockMenu.hidden=true;
-   dockToggle?.setAttribute("aria-expanded","false");
-   if(item.hasAttribute("data-review-composer")){
-    const composer=document.querySelector("[data-review-composer-action]");
-    if(composer)composer.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
-    return;
-   }
-   const route=views.find(view=>view.panel===id);
-   if(!route){
-    console.error("Bosley launcher item has no registered page:",id);
-    return;
-   }
-   // Call the local page controller directly. This avoids stale/replaced global
-   // bridge functions and guarantees every launcher item reaches the same renderer.
-   show(route.panel).catch(error=>console.error("Bosley page navigation failed:",route.panel,error));
-   return;
+   homeGhost.setAttribute("aria-expanded","true");
+   homeGhost.setAttribute("aria-label","Bosley Home is open");
+   document.getElementById("launch")?.setAttribute("aria-expanded","true");
+   if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();
+   if(typeof notifyWidgetSize==="function")notifyWidgetSize(true);
+  },{capture:true});
+ }
+ const dockMenuStyle=document.createElement("style");dockMenuStyle.id="bosley-authoritative-navigation";dockMenuStyle.textContent="#dock-launcher{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:row!important;gap:7px!important;z-index:2147483646!important;pointer-events:auto!important}#dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{display:grid!important;place-items:center!important;position:relative!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:4px!important;border:1px solid #40515d!important;border-radius:12px!important;background:#080e14!important;color:#f5f8fa!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}#dock-launcher-menu:not([hidden]){position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:auto!important;padding:calc(env(safe-area-inset-top,0px) + 64px) 14px 20px!important;border:1px solid #40515d!important;border-right:0!important;border-radius:18px 0 0 18px!important;background:#070d13!important;box-shadow:-100vw 0 0 100vw #0009,-18px 0 48px #000b!important;z-index:2147483647!important;pointer-events:auto!important;transform:none!important}#dock-launcher-menu[hidden]{display:none!important}#dock-launcher-menu button[role=menuitem]{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;height:auto!important;padding:11px 13px!important;border:0!important;border-bottom:1px solid #ffffff18!important;border-radius:8px!important;background:transparent!important;color:#edf4f7!important;font:500 14px/1.35 system-ui,sans-serif!important;text-align:left!important;pointer-events:auto!important;touch-action:manipulation!important}#dock-pages-toggle[aria-expanded=true]{border-color:#b4d8e7!important;background:#18303d!important}#side-dock{position:fixed!important;inset:0 0 0 auto!important;width:min(520px,94vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483645!important}#side-dock .dock-tabs{display:none!important}@media(max-width:520px){#dock-launcher{top:calc(env(safe-area-inset-top,0px) + 6px)!important;right:8px!important}#side-dock{width:100vw!important;max-width:100vw!important}}";document.head.appendChild(dockMenuStyle);
+  // Bind directly to the menu control; avoid fragile window capture routing.
+  if(dockToggle&&!dockToggle.dataset.bound){
+   dockToggle.dataset.bound="1";
+   dockToggle.addEventListener("click",event=>{
+    event.preventDefault();event.stopPropagation();
+    const opening=!!dockMenu?.hidden;
+    if(dockMenu){dockMenu.hidden=!opening;dockMenu.toggleAttribute("hidden",!opening);}
+    dockToggle.setAttribute("aria-expanded",String(opening));
+    dockToggle.setAttribute("aria-label",opening?"Close workspace pages":"Open workspace pages");
+   });
   }
-  // The command-help button owns its own dialog action; do not swallow its click.
-  if(target.closest("#bosley-command-help"))return;
-  // Ignore taps on menu padding, but route each menu item only once above.
-  if(target.closest("#dock-launcher-menu")){
-   event.preventDefault();event.stopImmediatePropagation();
-   return;
-  }
-  // Outside taps dismiss the menu but retain the outside control's normal action.
-  if(dockMenu&&!dockMenu.hidden&&Date.now()-dockClickGuardAt>80){
-   dockMenu.hidden=true;
-   dockToggle?.setAttribute("aria-expanded","false");
-  }
- },true);
- document.addEventListener("keydown",event=>{
+  dockMenu?.querySelectorAll("[data-open-view],[data-review-composer]").forEach(item=>{
+   if(item.dataset.routeBound)return;item.dataset.routeBound="1";
+   item.addEventListener("click",event=>{
+    event.preventDefault();event.stopPropagation();
+    dockMenu.hidden=true;dockMenu.setAttribute("hidden","");
+    dockToggle?.setAttribute("aria-expanded","false");
+    const id=item.dataset.openView;
+    if(item.hasAttribute("data-review-composer")){document.querySelector("[data-review-composer-action]")?.click();return;}
+    if(!views.some(view=>view.panel===id)){console.error("Unknown Bosley page:",id);return;}
+    show(id).catch(error=>console.error("Bosley page navigation failed:",id,error));
+   });
+  });
+  document.addEventListener("click",event=>{
+   const target=event.target instanceof Element?event.target:null;
+   if(!target||target.closest("#dock-launcher")||target.closest("#dock-launcher-menu"))return;
+   if(dockMenu&&!dockMenu.hidden){dockMenu.hidden=true;dockMenu.setAttribute("hidden","");dockToggle?.setAttribute("aria-expanded","false");}
+  });
+  document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&dockToggle?.getAttribute("aria-expanded")==="true"){
    if(dockMenu)dockMenu.hidden=true;
    dockToggle.setAttribute("aria-expanded","false");
@@ -1942,6 +2326,10 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
  window.BosleyOpenPanel=(id)=>show(id);window.BosleyPanelState=()=>({active,open:!dock.hidden});
  async function show(id){
+  document.body.classList.remove("bosley-home");
+  const homeScreen=document.getElementById("home-screen");if(homeScreen){homeScreen.hidden=true;homeScreen.setAttribute("aria-hidden","true");}
+  document.body.classList.add("bosley-page-open","panel-open");
+  document.getElementById("panel")?.classList.add("bosley-chat-suppressed");
   if(dockMenu)dockMenu.hidden=true;
   dockToggle?.setAttribute("aria-expanded","false");
   const v=views.find(x=>x.panel===id);if(!v){console.warn("Unknown Bosley page requested:",id);return;}
@@ -1951,6 +2339,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   // Windows floating-window bridge: a pending native request must never block
   // page navigation. Selecting an already-open page must keep it open.
   if(active==="universal-input")window.Capacitor?.Plugins?.BosleyOverlay?.setWritingBulbActive?.({active:false});
+  document.body.classList.add("bosley-page-open");
   if(["android","ios"].includes(window.Capacitor?.getPlatform?.())){document.body.classList.add("phone-full-page-view");const back=dock.querySelector("#dock-close");if(back){back.textContent="← Back to chat";back.setAttribute("aria-label","Back to chat");back.title="Return to chat"}}
   dock.hidden=false;dock.removeAttribute("hidden");dock.style.setProperty("display","flex","important");dock.style.setProperty("visibility","visible","important");dock.style.setProperty("pointer-events","auto","important");active=id;
   if(id==="universal-input")window.Capacitor?.Plugins?.BosleyOverlay?.setWritingBulbActive?.({active:true});
@@ -2022,7 +2411,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const stopDrag=event=>{if(!dragState||event.pointerId!==dragState.pointerId)return;dragState=null;dock.classList.remove("is-dragging");try{const rect=dock.getBoundingClientRect();localStorage.setItem("bosley-side-dock-position",JSON.stringify({left:Math.round(rect.left),top:Math.round(rect.top)}))}catch{}};
   handle?.addEventListener("pointerup",stopDrag);handle?.addEventListener("pointercancel",stopDrag);
  }
- document.getElementById("dock-close")?.addEventListener("click",()=>{document.body.classList.remove("phone-full-page-view");dock.hidden=true;dock.style.removeProperty("display");dock.style.removeProperty("visibility");dock.style.removeProperty("pointer-events");active="";for(const v of views){const b=document.getElementById(v.button);if(b)b.setAttribute("aria-expanded","false")}tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))});
+ document.getElementById("dock-close")?.addEventListener("click",()=>{document.body.classList.remove("bosley-page-open");document.body.classList.remove("phone-full-page-view");dock.hidden=true;dock.style.removeProperty("display");dock.style.removeProperty("visibility");dock.style.removeProperty("pointer-events");active="";for(const v of views){const b=document.getElementById(v.button);if(b)b.setAttribute("aria-expanded","false")}tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))});
  if(floatingView&&views.some(v=>v.panel===floatingView)){dock.hidden=false;requestAnimationFrame(()=>show(floatingView));document.getElementById("dock-close")?.addEventListener("click",()=>window.BosleyDesktop?.request({action:"close_floating_view"}));}
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dock.hidden){document.body.classList.remove("phone-full-page-view");dock.hidden=true;active="";tabs.querySelectorAll("button").forEach(t=>t.classList.remove("on"))}});
 })();
@@ -2646,10 +3035,18 @@ function notifyWidgetSize(open){
  else if(!open&&native&&nativeOverlayHiddenForPanel&&typeof native.show==="function"){nativeOverlayHiddenForPanel=false;native.show().catch(e=>console.warn("Could not restore the Android floating widget",e));}
 }
 function toggle(open){
- const p=$("#panel");open=open??p.hidden;p.hidden=!open;document.body.classList.toggle("panel-open",!!open);
- $("#launch").setAttribute("aria-expanded",open);$("#launch").setAttribute("aria-label","Bosley Companion: "+(open?"close":"open"));
- notifyWidgetSize(open);
- if(open){setTimeout(()=>$("#in").focus(),80)}
+ const p=$("#panel");open=open??p.hidden;
+ p.hidden=!open;
+ if(open){p.removeAttribute("hidden");document.body.classList.add("panel-open","bosley-home");}
+ else{document.body.classList.remove("panel-open","bosley-home");}
+ $("#launch").setAttribute("aria-expanded",String(!!open));$("#launch").setAttribute("aria-label","Bosley Companion: "+(open?"close":"open"));
+ notifyWidgetSize(!!open);
+ if(open){
+  // All launcher entry paths (web click, Android overlay action and keyboard)
+  // converge here so the panel is always visibly opened on the Home surface.
+  if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();
+  setTimeout(()=>{const input=$("#in");if(input&&!document.body.classList.contains("bosley-home"))input.focus({preventScroll:true});},80);
+ }
 }
 
 let nativeActionBusy=false;
@@ -2707,11 +3104,15 @@ async function handleNativeQuickAction(){
   const result=await plugin.consumeLaunchAction();
   const action=String(result?.action||"");
   const sharedText=String(result?.sharedText||"");
-  if(action==="panel"||action==="voice")await applyNativeQuickAction(action,plugin);
+  const command=String(result?.command||"").trim().slice(0,2000);
+  if(action==="panel"||action==="voice"||action==="pulse-chat")await applyNativeQuickAction(action==="pulse-chat"?"panel":action,plugin);
+  if(action==="pulse-automation"){toggle(true);window.BosleyOpenPanel?.("automation");}
+  if(action==="pulse-resume"){toggle(true);window.BosleyOpenPanel?.("activity");}
+  if(action==="pulse-command"&&command){toggle(true);for(let attempt=0;attempt<30&&!$("#in");attempt++)await new Promise(resolve=>setTimeout(resolve,100));const field=$("#in");if(field){field.value=command;await send(command);}else note("Your command was received, but the chat input is not ready. Please try again.");}
   if(action==="writing"||action==="writing-card")await openUniversalInputFromOverlay();
   if(action==="capture-screen"){const capture=$("#screen");if(capture){capture.dataset.nativeCaptureConfirmed="true";capture.click();}}
   if(sharedText.trim())await openUniversalInputWithSharedText(sharedText);
-  return action==="panel"||action==="voice"||action==="writing"||action==="writing-card"||!!sharedText.trim();
+  return ["panel","voice","pulse-chat","pulse-automation","pulse-resume","pulse-command","writing","writing-card"].includes(action)||!!sharedText.trim();
  }catch(error){console.warn("Bosley quick action could not be read",error);return false}
  finally{nativeActionBusy=false}
 }
@@ -2735,7 +3136,7 @@ launcher.addEventListener("pointermove",e=>{if(!dragState)return;const dx=e.scre
  dragState.x=e.screenX;dragState.y=e.screenY;},{passive:true});
 function finishDrag(){dragState=null;}
 launcher.addEventListener("pointerup",finishDrag);launcher.addEventListener("pointercancel",()=>{dragState=null;dragged=false});
-launcher.addEventListener("click",e=>{if(dragged){dragged=false;e.preventDefault();return}toggle()});
+launcher.addEventListener("click",e=>{if(dragged){dragged=false;e.preventDefault();return}toggle(true);if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();});
 $("#maximize").onclick=()=>{const p=$("#panel"),max=p.classList.toggle("maximized");$("#maximize").textContent=max?"❐":"□";$("#maximize").setAttribute("aria-label",max?"Restore panel":"Maximize panel");$("#maximize").title=max?"Restore panel":"Maximize panel"};
 $("#collapse").onclick=()=>{toggle(false);$("#launch").focus()};
 
@@ -3131,13 +3532,19 @@ function routeChatWorkspaceIntent(raw){
   {id:"ws",pattern:/\b(?:workspace|dashboard|main\s+workspace)\b/i,label:"Workspace"},
   {id:"facepanel",pattern:/\b(?:appearance|theme|personalization|mascot\s+settings)\b/i,label:"Appearance"},
   {id:"skills-panel",pattern:/\b(?:skills|skill\s+library)\b/i,label:"Skills"},
-  {id:"control-centre",pattern:/\b(?:control\s+centre|control\s+center|settings\s+centre|settings\s+center)\b/i,label:"Control Centre"}
+  {id:"control-centre",pattern:/\b(?:control\s+centre|control\s+center|settings\s+centre|settings\s+center)\b/i,label:"Control Centre"},
+  {id:"bosley-home",pattern:/\b(?:home|homepage|home\s+page|command\s+home|bosley\s+home)\b/i,label:"Bosley Home"}
  ];
  const target=routes.find(item=>item.pattern.test(value));
  if(!target)return false;
  addMsg("you",value);
- const reply=addMsg("bosley","Opening "+target.label+" inside Bosley.");
- try{persistChatMessage("user",value);persistChatMessage("assistant","Opening "+target.label+" inside Bosley.").catch(()=>{})}catch{}
+ const reply=addMsg("bosley",target.id==="bosley-home"?"Taking you to Bosley Home.":"Opening "+target.label+" inside Bosley.");
+ try{persistChatMessage("user",value);persistChatMessage("assistant",target.id==="bosley-home"?"Taking you to Bosley Home.":"Opening "+target.label+" inside Bosley.").catch(()=>{})}catch{}
+ if(target.id==="bosley-home"){
+  if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();
+  else{const panel=document.getElementById("panel");if(panel){panel.hidden=false;panel.removeAttribute("hidden");panel.style.display="flex";}document.body.classList.add("panel-open","bosley-home");}
+  return true;
+ }
  const panelState=window.BosleyPanelState?.();if(!(panelState?.active===target.id&&panelState?.open))window.BosleyOpenPanel?.(target.id);
  return true;
 }
@@ -4437,6 +4844,8 @@ async function drawAgents(){
   if(centreCommands)centreCommands.innerHTML=commandRows.map(x=>'<article class="item"><main><strong>'+esc(x.command_type||"Device command")+'</strong><p>'+esc(typeof x.result==="string"?x.result.slice(0,180):x.result?JSON.stringify(x.result).slice(0,180):"Waiting for a device acknowledgement.")+'</p><small>'+esc(new Date(x.created_at).toLocaleString())+'</small></main><span class="status">'+esc(String(x.status||"unknown").toUpperCase())+'</span></article>').join("")||'<p class="mute">No device commands in the queue.</p>';
   if(centreStatus)centreStatus.textContent=(errors.length?errors.length+" source(s) unavailable · ":"")+(navigator.onLine?"Account data refreshed · ":"Offline · showing last available result · ")+new Date().toLocaleTimeString();
  }
+ // Publish this renderer for the early dock router in the separate bootstrap script.
+ window.BosleyRenderActivity=renderActivity;
  $("#agent-centre-refresh")?.addEventListener("click",()=>refreshAgentCommandCentre().catch(error=>{if(centreStatus)centreStatus.textContent="Refresh failed · "+String(error?.message||error).slice(0,140)}));
  await refreshAgentCommandCentre();
  if(window.__bosleyAgentCentreChannel){try{db.removeChannel(window.__bosleyAgentCentreChannel)}catch{}}
@@ -5136,6 +5545,197 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
   }
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+<script>
+(()=>{const init=()=>{
+ const home=document.getElementById("home-screen"),blueprint=home?.querySelector(".blueprint-home"),panel=document.getElementById("panel"),core=document.getElementById("home-core");
+ // The social-space homepage no longer contains the legacy radial core. Do not let
+ // that optional element prevent navigation and homepage actions from binding.
+ if(!home||!panel||home.dataset.bound==="1")return;home.dataset.bound="1";
+ const mobileNav=document.getElementById("bosley-mobile-nav");
+ const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
+ const showHome=()=>{document.body.classList.remove("bosley-page-open","phone-full-page-view","panel-open");document.getElementById("panel")?.classList.remove("bosley-chat-suppressed");if(home){home.hidden=false;home.removeAttribute("aria-hidden");}const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");home?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");core?.setAttribute("aria-label","Show Bosley shortcuts");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
+ window.BosleyShowHome=showHome;
+ const showChat=()=>{document.body.classList.remove("bosley-home","bosley-page-open","phone-full-page-view","panel-open");document.getElementById("panel")?.classList.remove("bosley-chat-suppressed");if(home){home.hidden=true;home.setAttribute("aria-hidden","true");}const sideDock=document.getElementById("side-dock");if(sideDock)sideDock.hidden=true;blueprint?.classList.remove("expanded");home?.classList.remove("expanded");core?.setAttribute("aria-expanded","false");panel.hidden=false;setMobileTab("chat");const input=document.getElementById("in");if(input)setTimeout(()=>input.focus({preventScroll:true}),80);};\n mobileNav?.addEventListener("click",event=>{
+  const button=event.target.closest("[data-bosley-tab]");if(!button)return;
+  const tab=button.dataset.bosleyTab;
+  if(tab==="home"){showHome();return}
+  if(tab==="chat"){showChat();return}
+  if(tab==="more"){setMobileTab("more");document.getElementById("dock-open")?.click();return}
+  const view=tab==="workspace"?"ws":"automation";
+  setMobileTab(tab);
+  if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
+  else document.querySelector('[data-open-view="'+view+'"]')?.click();
+ });
+ core?.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const expanded=home?.classList.toggle("expanded")??false;blueprint?.classList.toggle("expanded",expanded);core.setAttribute("aria-expanded",String(expanded));core.setAttribute("aria-label",expanded?"Hide Bosley shortcuts":"Show Bosley shortcuts");});
+ document.getElementById("home-chat-open")?.addEventListener("click",showChat);
+ document.getElementById("home-chat-shortcut")?.addEventListener("click",showChat);
+ document.getElementById("home-start-chat")?.addEventListener("click",showChat);
+ document.getElementById("home-start-chat-icon")?.addEventListener("click",showChat);
+ document.getElementById("home-plan-open")?.addEventListener("click",()=>{showChat();window.BosleyOpenPanel?.("activity");});
+ document.getElementById("home-pulse-open")?.addEventListener("click",()=>{const trigger=document.querySelector("#bosley-pulse .pulse-trigger");if(trigger)trigger.click();else showChat();});
+ document.getElementById("home-screen").querySelectorAll("[data-home-view]").forEach(button=>button.addEventListener("click",()=>{
+  const target=button.getAttribute("data-home-view"),dock=document.getElementById("dock-launcher-menu"),item=dock?.querySelector('[data-open-view="'+target+'"]');
+  if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(target);
+  else document.querySelector("#dock-launcher-menu [data-open-view=\""+target+"\"]")?.click();
+ }));
+ document.getElementById("launch")?.addEventListener("click",()=>{if(!panel.hidden)showHome();});
+ const collapse=document.getElementById("collapse");
+ if(collapse&&!collapse.dataset.homeBound){collapse.dataset.homeBound="1";collapse.addEventListener("click",()=>{panel.hidden=true;});}
+ const mo=new MutationObserver(()=>{if(!panel.hidden&&!document.body.classList.contains("bosley-home"))showHome();});
+ mo.observe(panel,{attributes:true,attributeFilter:["hidden"]});
+ // Whenever the companion is already open on load, land on Bosley Home.
+ if(!panel.hidden)showHome();
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+<style id="bosley-light-theme-contrast">
+/* Final shared light-theme pass: enforce readable foregrounds on every light surface. */
+html[data-theme="light"]{color-scheme:light!important;background:#f4f7f9!important;color:#17232c!important}
+html[data-theme="light"] body,html[data-theme="light"] #app,html[data-theme="light"] #root{background:#f4f7f9!important;color:#17232c!important}
+html[data-theme="light"] :is(#panel,#side-dock,.panel,.chat,.workspace,.dock-body,.dock-head,.chat-history-panel,.learning-studio,.writing-studio,.automation,.agent-workspace,.trading-dock){background-color:#f7f9fa!important;color:#17232c!important;border-color:#d4dde3!important}
+html[data-theme="light"] :is(.card,.dock-card,.workspace article,.workspace section,.learning-studio article,.learning-studio section,.learning-card,.document-card,.chat-history-item,.agent-task-row,.agent-task-event,.td-card,.td-panel,.bue-editor,.composer,.chat-input-wrap){background-color:#fff!important;color:#17232c!important;border-color:#d5dfe5!important}
+html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,li,dt,dd,th,td,.title,.heading,.description,.subtitle,.meta,.status,.mute,.muted){color:inherit}
+html[data-theme="light"] :is(.mute,.muted,.subtle,.hint,.helper-text,.description,small,.top small){color:#586873!important}
+html[data-theme="light"] :is(button,a,[role="button"],input,textarea,select){color:#20313c}
+html[data-theme="light"] :is(input,textarea,select,[contenteditable="true"]){background:#fff!important;color:#17232c!important;border:1px solid #bdcbd4!important;caret-color:#17232c!important}
+html[data-theme="light"] :is(input,textarea,select)::placeholder{color:#71808a!important;opacity:1!important}
+html[data-theme="light"] :is(button,.button,.btn,[role="button"]){border-color:#c5d1d8}
+html[data-theme="light"] :is(button,.button,.btn,[role="button"]):disabled{color:#71808a!important;background:#e9eef1!important;opacity:1!important}
+html[data-theme="light"] :is(.primary,.btn-primary,button.primary){background:#172b37!important;color:#fff!important;border-color:#172b37!important}
+html[data-theme="light"] :is(.secondary,.btn-secondary){background:#eaf0f3!important;color:#20313c!important;border-color:#cbd6dc!important}
+html[data-theme="light"] :is(a,.link){color:#245d7a!important}
+html[data-theme="light"] :is(.msg,.message,.assistant-message,.bot-message){color:#24333d!important}
+html[data-theme="light"] :is(.msg p,.message p,.assistant-message p,.bot-message p){color:#24333d!important}
+html[data-theme="light"] :is(.msg.you,.user-message,.you){color:#17232c!important}
+html[data-theme="light"] :is(.msg.you p,.user-message p){background:#e5eef3!important;color:#17232c!important}
+html[data-theme="light"] :is(.badge,.tag,.chip,.pill,.status-pill){background:#eaf0f3!important;color:#344650!important;border-color:#cbd6dc!important}
+html[data-theme="light"] :is(pre,code,kbd){background:#edf2f5!important;color:#263944!important;border-color:#d3dde3!important}
+html[data-theme="light"] :is(hr,.divider,.border,.separator){border-color:#d5dfe5!important}
+html[data-theme="light"] :is(.modal,.popover,.dropdown,.menu,.tooltip,.context-menu){background:#fff!important;color:#17232c!important;border-color:#cbd6dc!important;box-shadow:0 14px 42px #1b2d3a1c!important}
+html[data-theme="light"] #dock-launcher,html[data-theme="light"] #dock-launcher-menu{background:#fff!important;color:#17232c!important;border-color:#cbd6dc!important;box-shadow:0 12px 36px #1b2d3a24!important}
+html[data-theme="light"] #dock-launcher-menu button{background:#f5f8fa!important;color:#20313c!important;border-color:#d5dfe5!important}
+html[data-theme="light"] #dock-launcher-menu button.on{background:#172b37!important;color:#fff!important;border-color:#172b37!important}
+html[data-theme="light"] #bosley-command-help-panel{background:#fff!important;color:#17232c!important;border-color:#cbd6dc!important}
+html[data-theme="light"] #bosley-command-help-panel :is(h2,h3,strong,p,span,code){color:#263944!important}
+html[data-theme="light"] #bosley-command-help-panel .bch-row{border-color:#e0e7eb!important}
+html[data-theme="light"] #bosley-command-help-panel .bch-note{background:#f1f5f7!important;color:#465862!important;border-color:#d5dfe5!important}
+html[data-theme="light"] #bosley-search{background:#fff!important;color:#17232c!important;border-color:#d5dfe5!important}
+html[data-theme="light"] #bosley-search :is(h3,p,label,span,button){color:#263944!important}
+html[data-theme="light"] #bosley-search .bosley-search-entry{background:#f5f8fa!important;border-color:#bdcbd4!important}
+html[data-theme="light"] #bosley-search .bosley-search-entry input{background:transparent!important;color:#17232c!important}
+html[data-theme="light"] #home-screen{background:#f5f8fa!important;color:#17232c!important}
+html[data-theme="light"] #home-screen .orbit-actions button{background:#fff!important;color:#17232c!important;border-color:#b9c8d1!important}
+html[data-theme="light"] #home-screen .core-button{color:#17232c!important}
+html[data-theme="light"] :is(.danger,.error,.text-danger){color:#a52b35!important}
+html[data-theme="light"] :is(.success,.text-success){color:#176b46!important}
+html[data-theme="light"] :is(.warning,.text-warning){color:#80520c!important}
+html[data-theme="light"] :focus-visible{outline-color:#28749a!important}
+@media(prefers-contrast:more){html[data-theme="light"]{--mute:#40515c;--line:#9aaab4}html[data-theme="light"] :is(.card,.dock-card,.panel,button,input,textarea,select){border-width:1.5px!important}}
+/* Override inline pale text left by legacy dark-mode widgets. */
+html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,em,li,dt,dd,th,td,.title,.heading,.description,.subtitle,.meta,.status,.mute,.muted){color:inherit!important}
+html[data-theme="light"] [style*="color: white"],html[data-theme="light"] [style*="color:white"],html[data-theme="light"] [style*="color: #fff"],html[data-theme="light"] [style*="color:#fff"],html[data-theme="light"] [style*="color: rgb(255"],html[data-theme="light"] [style*="color:rgb(255"]{color:#263944!important}
+html[data-theme="light"] :is(.primary,.btn-primary,button.primary,[data-variant="primary"]){color:#fff!important}
+html[data-theme="light"] :is(.danger,.error,.text-danger){color:#a52b35!important}
+html[data-theme="light"] :is(.success,.text-success){color:#176b46!important}
+html[data-theme="light"] :is(.warning,.text-warning){color:#80520c!important}
+
+/* Mobile/home regression guard: opening the companion always lands on the blueprint home. */
+body.bosley-home #panel>.top{display:none!important}
+body.bosley-home #home-screen{display:flex!important;position:absolute!important;inset:0!important;padding:16px 12px!important;overflow:hidden!important}
+body.bosley-home #home-screen::before{position:absolute!important;inset:0!important;background-size:72px 72px,72px 72px,12px 12px,12px 12px!important}
+body.bosley-home #panel>:not(#home-screen){display:none!important}
+body.bosley-home #home-screen .blueprint-home{width:100%;height:100%;min-height:0;max-width:720px}
+body.bosley-home #home-screen .blueprint-stage{width:min(100%,560px);max-height:min(76dvh,560px)}
+body.bosley-home #home-screen .blueprint-core{width:clamp(116px,29vw,174px)}
+body.bosley-home #home-screen .blueprint-shortcut{min-width:82px;min-height:72px}
+@media(max-width:520px){
+ body.bosley-home #panel{height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;min-height:0!important;top:10px!important;border-radius:18px!important}
+ body.bosley-home #home-screen{inset:0!important;padding:12px 8px!important}
+ body.bosley-home #home-screen .blueprint-home{min-height:0;height:100%}
+ body.bosley-home #home-screen .blueprint-stage{width:100%;max-height:78dvh;gap:3px}
+ body.bosley-home #home-screen .blueprint-shortcut{min-width:70px;min-height:64px;padding:6px 3px;font-size:9px}
+ body.bosley-home #home-screen .shortcut-icon{width:27px;height:27px}
+ body.bosley-home #home-screen .blueprint-core{width:clamp(108px,32vw,142px)}
+}
+
+
+/* Single navigation system: compact launcher at the top edge + one right-side drawer. */
+#dock-launcher{
+ position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:12px!important;left:auto!important;bottom:auto!important;
+ transform:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;
+ width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ padding:5px!important;border:0!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;
+ z-index:2147483646!important;overflow:visible!important;pointer-events:auto!important;
+}
+#dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{
+ position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;
+ width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:5px!important;
+ border:1px solid #506574!important;border-radius:13px!important;background:rgba(7,13,19,.94)!important;color:#f2f7fa!important;
+ box-shadow:0 5px 18px #0007!important;touch-action:manipulation!important;pointer-events:auto!important;
+}
+#dock-launcher>#dock-menu-toggle .dock-ghost-mascot{width:30px!important;height:34px!important}
+#dock-launcher>#dock-pages-toggle{font-size:22px!important;line-height:1!important}
+#dock-launcher-menu:not([hidden]){
+ position:fixed!important;inset:0 0 0 auto!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+ width:min(340px,88vw)!important;max-width:88vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:calc(env(safe-area-inset-top,0px) + 68px) 14px calc(env(safe-area-inset-bottom,0px) + 18px)!important;
+ border:1px solid #40515d!important;border-right:0!important;border-radius:18px 0 0 18px!important;
+ background:rgba(5,10,15,.985)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;
+ box-shadow:-100vw 0 0 100vw rgba(0,0,0,.58),-18px 0 48px #000b!important;
+ transform:none!important;z-index:2147483647!important;animation:bosley-final-drawer .22s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#dock-launcher-menu[hidden]{display:none!important}
+#dock-launcher-menu [role="menuitem"]{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;
+ min-height:48px!important;height:auto!important;padding:11px 13px!important;margin:0!important;
+ border:0!important;border-bottom:1px solid #ffffff13!important;border-radius:9px!important;
+ background:transparent!important;color:#eef5f8!important;font:500 14px/1.3 system-ui,-apple-system,sans-serif!important;
+ text-align:left!important;white-space:normal!important;touch-action:manipulation!important;
+}
+#dock-launcher-menu [role="menuitem"]:active,#dock-launcher-menu [role="menuitem"]:focus-visible{background:#ffffff14!important;outline:2px solid #8ddcff!important;outline-offset:-2px}
+#dock-pages-toggle[aria-expanded="true"]{border-color:#b4d8e7!important;background:#18303d!important}
+@keyframes bosley-final-drawer{from{opacity:.65;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:760px){
+ #dock-launcher{top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important}
+ #dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+ #dock-launcher-menu:not([hidden]){width:min(330px,88vw)!important;max-width:88vw!important}
+}
+@media(prefers-reduced-motion:reduce){#dock-launcher-menu:not([hidden]){animation:none!important}}
+/* The blueprint is the only homepage; suppress legacy dashboard/header controls there. */
+body.bosley-home #panel>.top{display:none!important}
+body.bosley-home #panel>:not(#home-screen){display:none!important}
+body.bosley-home #home-screen{display:flex!important;position:absolute!important;inset:0!important;padding:14px 10px!important;overflow:hidden!important}
+body.bosley-home #home-screen .blueprint-home{width:100%!important;height:100%!important;min-height:0!important}
+body.bosley-home #home-screen .blueprint-stage{width:min(100%,560px)!important;max-height:min(78dvh,560px)!important}
+body.bosley-home .mode-options,body.bosley-home .chat-options{display:none!important}
+#panel .top #dock-open{display:none!important}
+html[data-theme="light"] #dock-launcher>#dock-menu-toggle,html[data-theme="light"] #dock-launcher>#dock-pages-toggle{background:rgba(248,251,253,.97)!important;color:#203744!important;border-color:#b9cbd5!important}
+html[data-theme="light"] #dock-launcher-menu:not([hidden]){background:rgba(248,251,253,.99)!important;border-color:#c5d5dd!important;box-shadow:-100vw 0 0 100vw rgba(20,35,45,.28),-18px 0 48px #17232c22!important}
+html[data-theme="light"] #dock-launcher-menu [role="menuitem"]{color:#1c303b!important;border-bottom-color:#1b354010!important}
+
+\n/* Selected page is a destination, never a layer behind chat. */\nbody.bosley-page-open #chat,body.bosley-page-open .chat-tools,body.bosley-page-open #chat-history-panel,body.bosley-page-open .composer,body.bosley-page-open .modebar,body.bosley-page-open .modehint,body.bosley-page-open .image-attachment,body.bosley-page-open .file-attachment{display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;visibility:visible!important;pointer-events:auto!important}\nbody.bosley-page-open #side-dock .dock-tabs{display:none!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\nbody.bosley-page-open #side-dock .dock-body>[hidden]{display:none!important}\n\n/* Keep the chat shell out of the way whenever a destination page is active. */\nbody.bosley-page-open #panel,body.bosley-page-open #panel>*:not(#side-dock){display:none!important}\nbody.bosley-page-open #side-dock{display:flex!important;position:fixed!important;inset:0 0 0 auto!important;width:min(520px,94vw)!important;height:100dvh!important;z-index:2147483645!important}\nbody.bosley-page-open #side-dock .dock-body{display:block!important;overflow:auto!important}\n#home-screen.expanded .blueprint-shortcut{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(0) scale(1)!important}\n#home-screen.expanded .blueprint-core{box-shadow:0 0 0 1px rgba(142,190,214,.32),0 0 64px rgba(122,180,207,.3),inset 0 2px 16px rgba(255,255,255,.2)!important}\n</style>
+<script id="bosley-pulse-controller">
+(()=>{
+ const root=document.getElementById("bosley-pulse");if(!root||root.dataset.bound)return;root.dataset.bound="1";
+ const trigger=root.querySelector(".pulse-trigger"),entry=root.querySelector("#bosley-pulse-form"),input=root.querySelector("#bosley-pulse-input");
+ const setOpen=open=>{root.dataset.open=String(!!open);trigger.setAttribute("aria-expanded",String(!!open));if(open)setTimeout(()=>input.focus({preventScroll:true}),100)};
+ trigger.addEventListener("click",()=>setOpen(root.dataset.open!=="true"));
+ const openChat=()=>{if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();const panel=document.getElementById("panel");if(panel){panel.hidden=false;panel.removeAttribute("hidden");document.body.classList.add("panel-open");}setTimeout(()=>document.getElementById("in")?.focus({preventScroll:true}),100)};
+ const dispatch=action=>{
+  if(action==="chat"||action==="home"){openChat();if(action==="home")setOpen(false);return}
+  if(action==="voice"){openChat();setTimeout(()=>document.getElementById("mic")?.click(),180);setOpen(false);return}
+  if(action==="automation"){openChat();setTimeout(()=>document.querySelector('#dock-launcher-menu [data-open-view="automation"]')?.click(),180);setOpen(false);return}
+  if(action==="resume"){openChat();setTimeout(()=>document.querySelector('#dock-launcher-menu [data-open-view="activity"]')?.click(),180);setOpen(false)}
+ };
+ root.querySelectorAll("[data-pulse-action]").forEach(button=>button.addEventListener("click",()=>dispatch(button.dataset.pulseAction)));
+ entry.addEventListener("submit",event=>{event.preventDefault();const value=input.value.trim();if(!value)return;openChat();setOpen(false);input.value="";setTimeout(()=>{if(typeof window.send==="function")window.send(value);else{const field=document.getElementById("in");if(field){field.value=value;document.getElementById("form")?.requestSubmit()}}},180)});
+ document.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.shiftKey&&event.code==="Space"){event.preventDefault();setOpen(root.dataset.open!=="true")}if(event.key==="Escape"&&root.dataset.open==="true")setOpen(false)});
+ window.BosleyPulse={open:()=>setOpen(true),close:()=>setOpen(false),toggle:()=>setOpen(root.dataset.open!=="true")};
 })();
 </script>
 </body></html>

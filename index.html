@@ -5547,7 +5547,9 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
 <script>
 (()=>{const init=()=>{
  const home=document.getElementById("home-screen"),panel=document.getElementById("panel"),core=document.getElementById("home-core");
- if(!home||!panel||!core||home.dataset.bound==="1")return;home.dataset.bound="1";
+ // The social-space homepage no longer contains the legacy radial core. Do not let
+ // that optional element prevent navigation and homepage actions from binding.
+ if(!home||!panel||home.dataset.bound==="1")return;home.dataset.bound="1";
  const mobileNav=document.getElementById("bosley-mobile-nav");
  const setMobileTab=tab=>{mobileNav?.querySelectorAll("[data-bosley-tab]").forEach(button=>button.setAttribute("aria-current",button.dataset.bosleyTab===tab?"page":"false"));};
  const showHome=()=>{home.classList.remove("expanded");document.body.classList.add("bosley-home");panel.hidden=false;const launch=document.getElementById("launch");if(launch)launch.setAttribute("aria-expanded","true");setMobileTab("home");};
@@ -5564,7 +5566,7 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
   if(typeof window.BosleyOpenPanel==="function")window.BosleyOpenPanel(view);
   else document.querySelector('[data-open-view="'+view+'"]')?.click();
  });
- core.addEventListener("click",()=>{const expanded=home.classList.toggle("expanded");core.setAttribute("aria-expanded",String(expanded));});
+ core?.addEventListener("click",()=>{const expanded=home.classList.toggle("expanded");core.setAttribute("aria-expanded",String(expanded));});
  document.getElementById("home-chat-open")?.addEventListener("click",showChat);
  document.getElementById("home-start-chat")?.addEventListener("click",showChat);
  document.getElementById("home-start-chat-icon")?.addEventListener("click",showChat);
@@ -5579,6 +5581,7 @@ body.desktop-floating-view #side-dock .dock-body video{max-width:100%}
  if(collapse&&!collapse.dataset.homeBound){collapse.dataset.homeBound="1";collapse.addEventListener("click",()=>{panel.hidden=true;});}
  const mo=new MutationObserver(()=>{if(!panel.hidden&&!document.body.classList.contains("bosley-home"))showHome();});
  mo.observe(panel,{attributes:true,attributeFilter:["hidden"]});
+ // Whenever the companion is already open on load, land on Bosley Home.
  if(!panel.hidden)showHome();
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();

@@ -10,16 +10,16 @@ const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g
   .filter(([, attributes]) => !/\bsrc\s*=/.test(attributes))
   .map(([, , source]) => source);
 
-assert.ok(html.includes('id="home-screen"') && html.includes('id="home-core"'), "Bosley must open on the new command-home screen with a central core");
-assert.ok(html.includes('data-home-view="learning-studio"') && html.includes('data-home-view="writing-assist"'), "The command home must link to existing Learning and Writing Studio pages");
-assert.ok(html.includes('id="home-chat-open"') && html.includes('data-home-view="money-learning"') && html.includes('data-home-view="learning-studio"') && html.includes('#home-screen::before') && html.includes("rgba(117,157,180,.34)") && !html.includes("home-ring"), "The minimal home must keep a prominent blueprint grid, remove orbit rings and expose Chat as one of the expanding core shortcuts");
-assert.ok(html.includes("translate(130px,-103px)") && html.includes("translate(162px,52px)") && html.includes("translate(-162px,52px)") && html.includes("translate(-130px,-103px)"), "All seven shortcuts must use evenly spaced radial positions around the Bosley core");
+assert.ok(html.includes('id="home-screen"') && html.includes('class="home-social-shell"'), "Bosley must open on its personal social-space home screen");
+assert.ok(html.includes('data-home-view="learning-studio"') && html.includes('data-home-view="writing-assist"'), "Bosley Home must link to existing Learning and Writing Studio pages");
+assert.ok(html.includes('id="home-chat-open"') && html.includes('id="home-start-chat"') && html.includes('data-home-view="money-learning"') && html.includes('id="bosley-social-space-home"'), "Bosley Home must expose working chat entry points and existing workspace destinations in its own visual language");
+assert.ok(html.includes('.home-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))') && html.includes('.home-lower-grid{display:grid;grid-template-columns:1fr 1fr') && !html.includes('translate(130px,-103px)'), "Bosley Home must use a responsive content dashboard rather than a copied radial shortcut layout");
 
 assert.ok(html.includes('id="bosley-light-theme-contrast"') && html.includes('html[data-theme="light"] :is(.card,.dock-card,.workspace article') && html.includes('color:#17232c!important'), "The final light-theme layer must force dark readable text on white cards and consistent surfaces across every workspace page");
 assert.ok(html.includes('html[data-theme="light"] :is(input,textarea,select,[contenteditable="true"])') && html.includes('::placeholder{color:#71808a!important') && html.includes('@media(prefers-contrast:more)'), "Light-mode form controls, placeholders and high-contrast preferences must remain readable");
 
-assert.ok(html.includes("Native light palette") && html.includes('html[data-theme="light"] .panel') && html.includes('html[data-theme="light"] #home-screen .orbit-actions button') && !html.includes("mix-blend-mode:difference"), "Light mode must use explicit component palettes instead of visual inversion");
-assert.ok(html.includes('home.classList.toggle("expanded")') && html.includes("prefers-reduced-motion:reduce"), "The command core must expand/collapse with a reduced-motion fallback");
+assert.ok(html.includes("Native light palette") && html.includes('html[data-theme="light"] .panel') && html.includes('html[data-theme="light"] .home-tool-card') && !html.includes("mix-blend-mode:difference"), "Light mode must use explicit component palettes instead of visual inversion");
+assert.ok(html.includes('id="home-start-chat-icon"') && html.includes('id="home-plan-open"') && html.includes('id="home-pulse-open"') && html.includes("prefers-reduced-motion:reduce"), "Bosley Home actions must work and respect reduced-motion preferences");
 assert.ok(html.includes("new MutationObserver") && html.includes('if(!panel.hidden&&!document.body.classList.contains("bosley-home"))showHome()'), "Reopening the companion must return to the command home");
 assert.ok(inlineScripts.length > 0, "Expected the companion's inline application script");
 assert.ok(html.includes('id="bosley-pulse"') && html.includes('id="bosley-pulse-form"') && html.includes('window.BosleyPulse={'), "Bosley Pulse must provide a persistent expandable quick-action island");

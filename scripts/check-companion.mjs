@@ -854,6 +854,8 @@ assert.ok(appScript.includes('messageIntent=/\\b(?:draft|write|create|compose|pr
 assert.ok(appScript.includes("bosley-chat-writing-draft-v1") && appScript.includes("Loaded from your Bosley chat"), "Writing Studio must load pending email notes and recipient metadata from chat");
 assert.ok(appScript.includes("setTimeout(()=>review.click(),120)"), "Chat-routed email requests must start draft generation when Writing Studio opens");
 assert.ok(appScript.includes("function routeChatWorkspaceIntent(raw)") && appScript.includes("window.BosleyOpenPanel?.(target.id)") && html.includes("window.BosleyOpenPanel=(id)=>show(id)"), "Natural chat navigation requests must open workspace pages through the exported dock controller");
+assert.ok(appScript.includes('{id:"bosley-home",pattern:/\\b(?:home|homepage|home\\s+page|command\\s+home|bosley\\s+home)\\b/i,label:"Bosley Home"}') && appScript.includes('if(target.id==="bosley-home")') && appScript.includes("window.BosleyShowHome();"), "Natural language Open Home commands must open the new Bosley command homepage directly");
+assert.ok(html.includes('id="bosley-modern-social-polish"') && html.includes("@keyframes bosley-message-in") && html.includes("backdrop-filter:blur(20px)"), "The shared interface must include the modern smooth chat, composer and surface polish");
 assert.ok(appScript.includes("window.BosleyPanelState?.()") && appScript.includes("panelState?.active===target.id&&panelState?.open"), "Chat navigation must not close an already-open destination page");
 
 assert.ok(appScript.includes('id="bosley-writing-task"') && appScript.includes('value="draft_email"') && appScript.includes('value="draft_message"'), "Writing Assist must support email and message drafting as well as editing");

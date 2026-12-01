@@ -2288,68 +2288,36 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(typeof notifyWidgetSize==="function")notifyWidgetSize(true);
   },{capture:true});
  }
- const dockMenuStyle=document.createElement("style");dockMenuStyle.textContent="#dock-launcher-menu{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-columns:none!important;width:min(176px,calc(100vw - 76px))!important;height:32px!important;background:#07090c!important}#dock-launcher-menu [role=menuitem]{display:block!important;width:100%!important;min-height:34px!important;background:#080a0d!important;pointer-events:auto!important}"+dockMenuStyle.textContent="#dock-launcher{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:row!important;gap:7px!important;padding:4px!important;border:0!important;background:transparent!important;box-shadow:none!important;z-index:2147483646!important}#dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:4px!important;border:1px solid #40515d!important;border-radius:12px!important;background:#080e14!important;color:#f5f8fa!important;touch-action:manipulation!important}#dock-launcher-menu:not([hidden]){position:fixed!important;inset:0 0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;overflow:auto!important;padding:calc(env(safe-area-inset-top,0px) + 62px) 14px 18px!important;border:1px solid #40515d!important;border-right:0!important;border-radius:18px 0 0 18px!important;background:rgba(5,10,15,.985)!important;box-shadow:-100vw 0 0 100vw #0009,-18px 0 48px #000b!important;z-index:2147483647!important}#dock-launcher-menu[hidden]{display:none!important}#dock-launcher-menu [role=menuitem]{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;height:auto!important;padding:11px 13px!important;border:0!important;border-bottom:1px solid #ffffff13!important;border-radius:9px!important;background:transparent!important;color:#edf4f7!important;font:500 14px/1.35 system-ui,sans-serif!important;text-align:left!important}#side-dock{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(520px,94vw)!important;max-width:94vw!important;height:100dvh!important;max-height:100dvh!important;min-width:0!important;margin:0!important;border-radius:18px 0 0 18px!important;background:#060b10!important;z-index:2147483645!important;overflow:hidden!important}#side-dock[hidden]{display:none!important}#side-dock .dock-tabs{display:none!important}#side-dock .dock-head{min-height:56px!important;padding:10px 14px!important}#side-dock .dock-body{height:calc(100% - 56px)!important;min-height:0!important;overflow:auto!important;padding:14px!important}#side-dock .dock-body>.workspace,#side-dock .dock-body>.automation{display:block!important;width:100%!important;min-height:100%!important;height:auto!important;max-height:none!important;margin:0!important;padding:4px!important;border:0!important;overflow:visible!important}@media(max-width:520px){#dock-launcher{top:calc(env(safe-area-inset-top,0px) + 6px)!important;right:8px!important}#side-dock{width:100vw!important;max-width:100vw!important;border-radius:0!important}}";document.head.appendChild(dockMenuStyle);
- // One authoritative launcher router. A completed native click is the single activation
- // path for mouse, touch and keyboard; never also activate on pointerup.
- let dockClickGuardAt=0;
- window.addEventListener("click",event=>{
-  const target=event.target instanceof Element?event.target:null;
-  if(!target)return;
-  const toggle=target.closest("#dock-pages-toggle");
-  const homeLauncher=target.closest("#dock-menu-toggle");
-  const item=target.closest("#dock-launcher-menu [data-open-view],#dock-launcher-menu [data-review-composer]");
-  if(homeLauncher){
-   event.preventDefault();event.stopImmediatePropagation();
-   dockClickGuardAt=Date.now();
-   const panel=document.getElementById("panel");
-   if(panel){panel.hidden=false;panel.removeAttribute("hidden");document.body.classList.add("panel-open");}
-   if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();
-   else document.body.classList.add("bosley-home");
-   if(dockMenu)dockMenu.hidden=true;
-   dockToggle?.setAttribute("aria-expanded","false");
-   return;
+ const dockMenuStyle=document.createElement("style");dockMenuStyle.id="bosley-authoritative-navigation";dockMenuStyle.textContent="#dock-launcher{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important;display:flex!important;flex-direction:row!important;gap:7px!important;z-index:2147483646!important;pointer-events:auto!important}#dock-launcher>#dock-menu-toggle,#dock-launcher>#dock-pages-toggle{display:grid!important;place-items:center!important;position:relative!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:4px!important;border:1px solid #40515d!important;border-radius:12px!important;background:#080e14!important;color:#f5f8fa!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}#dock-launcher-menu:not([hidden]){position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:auto!important;padding:calc(env(safe-area-inset-top,0px) + 64px) 14px 20px!important;border:1px solid #40515d!important;border-right:0!important;border-radius:18px 0 0 18px!important;background:#070d13!important;box-shadow:-100vw 0 0 100vw #0009,-18px 0 48px #000b!important;z-index:2147483647!important;pointer-events:auto!important;transform:none!important}#dock-launcher-menu[hidden]{display:none!important}#dock-launcher-menu button[role=menuitem]{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;height:auto!important;padding:11px 13px!important;border:0!important;border-bottom:1px solid #ffffff18!important;border-radius:8px!important;background:transparent!important;color:#edf4f7!important;font:500 14px/1.35 system-ui,sans-serif!important;text-align:left!important;pointer-events:auto!important;touch-action:manipulation!important}#dock-pages-toggle[aria-expanded=true]{border-color:#b4d8e7!important;background:#18303d!important}#side-dock{position:fixed!important;inset:0 0 0 auto!important;width:min(520px,94vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483645!important}#side-dock .dock-tabs{display:none!important}@media(max-width:520px){#dock-launcher{top:calc(env(safe-area-inset-top,0px) + 6px)!important;right:8px!important}#side-dock{width:100vw!important;max-width:100vw!important}}";document.head.appendChild(dockMenuStyle);
+  // Bind directly to the menu control; avoid fragile window capture routing.
+  if(dockToggle&&!dockToggle.dataset.bound){
+   dockToggle.dataset.bound="1";
+   dockToggle.addEventListener("click",event=>{
+    event.preventDefault();event.stopPropagation();
+    const opening=!!dockMenu?.hidden;
+    if(dockMenu){dockMenu.hidden=!opening;dockMenu.toggleAttribute("hidden",!opening);}
+    dockToggle.setAttribute("aria-expanded",String(opening));
+    dockToggle.setAttribute("aria-label",opening?"Close workspace pages":"Open workspace pages");
+   });
   }
-  if(toggle){
-   event.preventDefault();event.stopImmediatePropagation();
-   dockClickGuardAt=Date.now();
-   if(dockMenu){dockMenu.hidden=!dockMenu.hidden;toggle.setAttribute("aria-expanded",String(!dockMenu.hidden));}
-   return;
-  }
-  if(item){
-   event.preventDefault();event.stopImmediatePropagation();
-   dockClickGuardAt=Date.now();
-   const id=item.dataset.openView;
-   if(dockMenu)dockMenu.hidden=true;
-   dockToggle?.setAttribute("aria-expanded","false");
-   if(item.hasAttribute("data-review-composer")){
-    const composer=document.querySelector("[data-review-composer-action]");
-    if(composer)composer.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}));
-    return;
-   }
-   const route=views.find(view=>view.panel===id);
-   if(!route){
-    console.error("Bosley launcher item has no registered page:",id);
-    return;
-   }
-   // Call the local page controller directly. This avoids stale/replaced global
-   // bridge functions and guarantees every launcher item reaches the same renderer.
-   show(route.panel).catch(error=>console.error("Bosley page navigation failed:",route.panel,error));
-   return;
-  }
-  // The command-help button owns its own dialog action; do not swallow its click.
-  if(target.closest("#bosley-command-help"))return;
-  // Ignore taps on menu padding, but route each menu item only once above.
-  if(target.closest("#dock-launcher-menu")){
-   event.preventDefault();event.stopImmediatePropagation();
-   return;
-  }
-  // Outside taps dismiss the menu but retain the outside control's normal action.
-  if(dockMenu&&!dockMenu.hidden&&Date.now()-dockClickGuardAt>80){
-   dockMenu.hidden=true;
-   dockToggle?.setAttribute("aria-expanded","false");
-  }
- },true);
- document.addEventListener("keydown",event=>{
+  dockMenu?.querySelectorAll("[data-open-view],[data-review-composer]").forEach(item=>{
+   if(item.dataset.routeBound)return;item.dataset.routeBound="1";
+   item.addEventListener("click",event=>{
+    event.preventDefault();event.stopPropagation();
+    dockMenu.hidden=true;dockMenu.setAttribute("hidden","");
+    dockToggle?.setAttribute("aria-expanded","false");
+    const id=item.dataset.openView;
+    if(item.hasAttribute("data-review-composer")){document.querySelector("[data-review-composer-action]")?.click();return;}
+    if(!views.some(view=>view.panel===id)){console.error("Unknown Bosley page:",id);return;}
+    show(id).catch(error=>console.error("Bosley page navigation failed:",id,error));
+   });
+  });
+  document.addEventListener("click",event=>{
+   const target=event.target instanceof Element?event.target:null;
+   if(!target||target.closest("#dock-launcher")||target.closest("#dock-launcher-menu"))return;
+   if(dockMenu&&!dockMenu.hidden){dockMenu.hidden=true;dockMenu.setAttribute("hidden","");dockToggle?.setAttribute("aria-expanded","false");}
+  });
+  document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&dockToggle?.getAttribute("aria-expanded")==="true"){
    if(dockMenu)dockMenu.hidden=true;
    dockToggle.setAttribute("aria-expanded","false");

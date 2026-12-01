@@ -1065,6 +1065,33 @@ html[data-theme="light"] #home-screen .orbit-actions button:hover{background:#ed
  .composer{margin:3px 10px 8px}
 }
 
+
+/* Clean, conversation-first chat layout: remove nested panel chrome and reclaim vertical space. */
+#chat-screen,#chat-view,.chat-shell{border:0!important;box-shadow:none!important;background:transparent}
+.panel:has(#chat){border-radius:20px}
+.panel .chat{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:18px clamp(14px,3vw,30px)!important;gap:14px;scrollbar-width:thin}
+.panel .chat-tools{padding:5px 18px 2px!important;border:0!important;background:transparent!important}
+.panel .chat-tools span{display:none!important}
+.panel .chat-tools button{border:0!important;background:transparent!important;border-radius:999px!important;color:var(--mute,#9299a2)!important;padding:6px 10px!important;font:inherit!important;font-size:12px!important}
+.panel .chat-tools button:hover{background:#ffffff0c!important;color:var(--text,#fff)!important}
+.panel .chat-history-panel{margin:4px 18px 8px!important;border:1px solid #ffffff12!important;border-radius:14px!important;background:#ffffff06!important;box-shadow:none!important}
+.panel .modebar{margin:8px 18px 0!important;padding:3px!important;border:0!important;border-radius:999px!important;background:#ffffff08!important;gap:3px!important}
+.panel .modebar button{border:0!important;border-radius:999px!important;font-size:11px!important;padding:7px 10px!important}
+.panel .modebar button.on{background:#ffffff16!important;box-shadow:none!important}
+.panel .modehint{margin:4px 22px 0!important;min-height:0!important;font-size:11px!important;opacity:.7}
+.panel .composer{margin:8px 18px 14px!important;border:1px solid #ffffff18!important;border-radius:24px!important;background:#ffffff08!important;box-shadow:none!important;padding:6px!important;min-height:54px}
+.panel .composer:focus-within{border-color:#ffffff35!important;box-shadow:0 0 0 3px #ffffff08!important}
+.panel .composer #in{font-size:14px!important}
+.panel .composer button{border:0!important;border-radius:50%!important}
+.panel .top{border-bottom:0!important}
+@media(max-width:600px){
+ .panel .chat{padding:14px 12px!important;gap:12px}
+ .panel .chat-tools{padding:3px 12px 0!important}
+ .panel .chat-history-panel{margin:4px 12px 6px!important}
+ .panel .modebar{margin:6px 12px 0!important}
+ .panel .composer{margin:6px 12px 10px!important}
+}
+
 </style><style>
 /* Detached Windows views must occupy the Electron client area edge-to-edge. */
 html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0}

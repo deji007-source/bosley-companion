@@ -1385,6 +1385,39 @@ html[data-theme="light"] #bosley-pulse .pulse-action{background:#fff;border-colo
 <style id="bosley-pulse-web-disabled">/* Pulse is a native companion on supported desktop/mobile builds, not a permanent web dock. */
 #bosley-pulse{display:none!important}
 </style>
+
+<style id="bosley-modern-social-polish">
+/* Modern Bosley finish: retain the blueprint identity, soften the interaction surfaces. */
+:root{--bosley-accent:#8fc5dc;--bosley-accent-soft:rgba(143,197,220,.13);--bosley-surface:rgba(15,19,24,.92)}
+.panel{border-radius:26px;border-color:rgba(143,197,220,.22);box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 50px rgba(66,148,180,.08)}
+.top{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.modebar{border-radius:16px;background:rgba(10,13,17,.88);border-color:rgba(143,197,220,.16);padding:5px;gap:6px}
+.modebar button{border-radius:12px;min-height:40px;font-size:11px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.modebar button.on{background:linear-gradient(135deg,#eaf4f8,#c9e0eb);color:#101820;border-color:transparent;box-shadow:0 5px 18px rgba(104,165,190,.14)}
+.chat{scroll-padding-bottom:20px}
+.chat>.msg{margin:10px 14px;animation:bosley-message-in .24s cubic-bezier(.2,.75,.25,1) both}
+.chat>.msg p{border-radius:18px!important;padding:13px 15px!important;line-height:1.55!important;letter-spacing:-.012em;box-shadow:0 7px 24px rgba(0,0,0,.18)}
+.chat>.msg:not(.you):not(.sys) p{background:linear-gradient(145deg,rgba(20,26,33,.98),rgba(12,16,22,.98));border:1px solid rgba(143,197,220,.13);color:#eef4f7}
+.chat>.msg.you p{background:linear-gradient(135deg,#183441,#122631)!important;border:1px solid rgba(143,197,220,.22);color:#f5fbff}
+.chat>.msg.sys p{border-radius:12px!important}
+.composer{border-radius:24px!important;border-color:rgba(143,197,220,.24)!important;background:rgba(8,11,15,.94)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06)!important;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:rgba(143,197,220,.62)!important;box-shadow:0 0 0 4px rgba(143,197,220,.08),0 12px 36px rgba(0,0,0,.3)!important}
+.composer #in{line-height:1.5}
+.chat-tools button,.chat-history-head button,.toggle,.chat-history-item{border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
+button{ -webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+#home-screen .core-button{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+#home-screen .orbit-actions button{border-radius:17px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:11px}
+#home-screen .orbit-actions button span{color:var(--bosley-accent)}
+#side-dock{border-radius:22px;border-color:rgba(143,197,220,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@keyframes bosley-message-in{from{opacity:0;transform:translateY(7px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+html[data-theme="light"] .chat>.msg:not(.you):not(.sys) p{background:linear-gradient(145deg,#fff,#f2f6f8)!important;color:#24333d!important;border-color:#dce5ea!important}
+html[data-theme="light"] .chat>.msg.you p{background:linear-gradient(135deg,#dcecf3,#eaf3f7)!important;color:#17232c!important;border-color:#d1e2ea!important}
+html[data-theme="light"] .composer{background:rgba(255,255,255,.96)!important;border-color:#d5e0e6!important}
+html[data-theme="light"] .modebar{background:#edf2f5!important;border-color:#d7e0e5!important}
+html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#263e4b,#152a35)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.chat>.msg{animation:none!important}.panel,.modebar button,.composer,#home-screen .core-button{transition:none!important}}
+</style>
 </head>
 <body><div id="bosley-splash" role="button" tabindex="0" aria-label="Enter Bosley"><div class="bs-inner"><div class="bs-orbit" aria-hidden="true"><span class="bs-orbit-dot"></span><svg class="bs-ghost" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C34 8 18 27 18 52v40c0 5 4 7 8 4l11-9 12 10c3 2 6 2 9-1l2-2 12 8c3 2 6 1 8-2l9-12 8 7c4 3 8 1 8-4V52C102 27 86 8 60 8Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="45" cy="51" rx="7.2" ry="10.2" fill="#050505"/><ellipse cx="75" cy="51" rx="7.2" ry="10.2" fill="#050505"/></svg></div><div class="bs-wordmark">BOSLEY</div><div class="bs-tagline">A quieter way to get things done.</div><div class="bs-meta">VOICE <i></i> MEMORY <i></i> AUTOMATION</div><div class="bs-enter"><span>INITIALISING COMPANION</span><b></b><span>TAP TO ENTER</span></div></div></div><script>
 /* Independent splash failsafe: keep the launch overlay from trapping users if app boot code fails. */
@@ -3383,13 +3416,19 @@ function routeChatWorkspaceIntent(raw){
   {id:"ws",pattern:/\b(?:workspace|dashboard|main\s+workspace)\b/i,label:"Workspace"},
   {id:"facepanel",pattern:/\b(?:appearance|theme|personalization|mascot\s+settings)\b/i,label:"Appearance"},
   {id:"skills-panel",pattern:/\b(?:skills|skill\s+library)\b/i,label:"Skills"},
-  {id:"control-centre",pattern:/\b(?:control\s+centre|control\s+center|settings\s+centre|settings\s+center)\b/i,label:"Control Centre"}
+  {id:"control-centre",pattern:/\b(?:control\s+centre|control\s+center|settings\s+centre|settings\s+center)\b/i,label:"Control Centre"},
+  {id:"bosley-home",pattern:/\b(?:home|homepage|home\s+page|command\s+home|bosley\s+home)\b/i,label:"Bosley Home"}
  ];
  const target=routes.find(item=>item.pattern.test(value));
  if(!target)return false;
  addMsg("you",value);
- const reply=addMsg("bosley","Opening "+target.label+" inside Bosley.");
- try{persistChatMessage("user",value);persistChatMessage("assistant","Opening "+target.label+" inside Bosley.").catch(()=>{})}catch{}
+ const reply=addMsg("bosley",target.id==="bosley-home"?"Taking you to Bosley Home.":"Opening "+target.label+" inside Bosley.");
+ try{persistChatMessage("user",value);persistChatMessage("assistant",target.id==="bosley-home"?"Taking you to Bosley Home.":"Opening "+target.label+" inside Bosley.").catch(()=>{})}catch{}
+ if(target.id==="bosley-home"){
+  if(typeof window.BosleyShowHome==="function")window.BosleyShowHome();
+  else{const panel=document.getElementById("panel");if(panel){panel.hidden=false;panel.removeAttribute("hidden");panel.style.display="flex";}document.body.classList.add("panel-open","bosley-home");}
+  return true;
+ }
  const panelState=window.BosleyPanelState?.();if(!(panelState?.active===target.id&&panelState?.open))window.BosleyOpenPanel?.(target.id);
  return true;
 }

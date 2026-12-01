@@ -1021,6 +1021,50 @@ html[data-theme="light"] #home-screen::before{opacity:.7;background-image:linear
 html[data-theme="light"] #home-screen .core-button{background:radial-gradient(circle at 50% 30%,#fff,#dce5ea 78%);border-color:#8fa2ad;color:#101820;box-shadow:0 8px 32px #293e4b20,inset 0 2px 12px #fff}
 html[data-theme="light"] #home-screen .orbit-actions button{background:#fff;color:#17212a;border-color:#b7c5cd;box-shadow:0 6px 20px #273a461c}
 html[data-theme="light"] #home-screen .orbit-actions button:hover{background:#edf3f6;border-color:#708b9b}
+
+/* Focused, contemporary chat layout: conversation first, secondary controls tucked away. */
+.chat-options{flex:0 0 auto;position:relative;margin:4px 14px 0;z-index:12}
+.chat-options>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;min-width:76px;padding:5px 9px;border:0;border-radius:8px;background:transparent;color:#858585;font-size:10px;cursor:pointer;list-style:none}
+.chat-options>summary::-webkit-details-marker{display:none}
+.chat-options>summary:hover,.chat-options[open]>summary{background:#141414;color:#eee}
+.options-chevron{font-size:13px;transition:transform .16s ease}
+.chat-options[open] .options-chevron{transform:rotate(180deg)}
+.mode-options .modebar{margin:5px 0 0;padding:3px;border:0;border-radius:10px;background:#101010;max-width:420px}
+.mode-options .modebar button{padding:7px 10px;font-size:11px}
+.mode-options .modehint{margin:5px 3px 2px;min-height:0;font-size:10px}
+.history-options{margin:2px 14px 4px}
+.history-options .chat-tools{margin:5px 0 0;padding:0;gap:8px;flex-wrap:wrap}
+.history-options .chat-tools button{border:0;border-radius:8px;background:#141414;padding:8px 10px;font:11px Manrope,system-ui,sans-serif;color:#ccc}
+.history-options .chat-tools button:hover{background:#222;color:#fff}
+.history-options .chat-tools span{flex:1 1 100%;margin:0;font-size:9px}
+.history-options .chat-history-panel{margin:7px 0 0;padding:10px;border:0;border-radius:12px;background:#101010;max-height:230px}
+.history-options .chat-history-panel input{border:0;border-radius:8px;background:#080808}
+.history-options .chat-history-item{border:0;background:#171717}
+.history-options .chat-history-item:hover,.history-options .chat-history-item[aria-current="true"]{background:#222}
+.panel:has(#chat:not([hidden])) .top{border-bottom-color:transparent}
+.chat{padding:18px clamp(16px,4vw,42px) 22px}
+.msg{margin-bottom:17px;line-height:1.65}
+.msg.bosley{max-width:min(760px,96%);padding:0;border:0;border-radius:0;background:transparent}
+.msg.bosley b{display:none}
+.msg.bosley p{color:#e7e7e7!important;font-weight:450}
+.msg.you{max-width:min(680px,88%);margin-left:auto}
+.msg.you p{padding:10px 15px;border:0!important;border-radius:18px 18px 5px 18px!important;background:#202020!important;box-shadow:none!important}
+.msg.sys{border:0;border-left:2px solid #444;border-radius:0;background:transparent}
+.composer{margin:4px clamp(12px,3vw,28px) 10px;padding:7px 9px;border:1px solid #292929;border-radius:24px;background:#111;box-shadow:none}
+.composer:focus-within{border-color:#555;box-shadow:0 0 0 3px #ffffff08}
+.composer #plus{border:0;background:#202020}
+.composer #mic,.composer #camera,.composer #screen{border:0;background:transparent}
+.composer #send{background:#f2f2f2;color:#050505}
+.chat-jump{border:0;background:#252525;box-shadow:none}
+@media(max-width:520px){
+ .chat-options{margin:3px 11px 0}
+ .history-options{margin:2px 11px 4px}
+ .chat{padding:14px 14px 18px}
+ .msg{font-size:14px;margin-bottom:15px}
+ .msg.you{max-width:92%}
+ .composer{margin:3px 10px 8px}
+}
+
 </style><style>
 /* Detached Windows views must occupy the Electron client area edge-to-edge. */
 html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0}
@@ -1533,14 +1577,15 @@ html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23
   <div class="remote-mode-copy"><strong>REMOTE MODE</strong><span>Route voice and typed commands to Windows</span><small id="remote-mode-status" role="status" aria-live="polite">Checking Windows connection…</small></div>
   <div class="remote-mode-actions"><button type="button" id="remote-mode-refresh" aria-label="Check Windows connection" title="Check connection">↻</button><button type="button" id="remote-mode-toggle" class="remote-mode-toggle" aria-pressed="false">OFF</button></div>
  </section>
- <nav class="modebar" id="voicemodes" aria-label="Assistant mode">
-  <button type="button" class="on" data-mode="agent" aria-pressed="true">◈ Agent</button>
-  <button type="button" data-mode="dictate" aria-pressed="false">≋ Dictate</button>
-  <button type="button" data-mode="edit" aria-pressed="false">✳ Edit</button>
- </nav>
-
- 
- <p class="modehint" id="modehint" aria-live="polite">Speak a request and Bosley will respond in chat.</p>
+ <details class="chat-options mode-options">
+  <summary aria-label="Assistant modes and chat options"><span>Mode</span><span class="options-chevron">⌄</span></summary>
+  <nav class="modebar" id="voicemodes" aria-label="Assistant mode">
+   <button type="button" class="on" data-mode="agent" aria-pressed="true">◈ Agent</button>
+   <button type="button" data-mode="dictate" aria-pressed="false">≋ Dictate</button>
+   <button type="button" data-mode="edit" aria-pressed="false">✳ Edit</button>
+  </nav>
+  <p class="modehint" id="modehint" aria-live="polite">Speak a request and Bosley will respond in chat.</p>
+ </details>
  <button class="toggle" id="wstoggle" aria-expanded="false">▤ <b>Jarvis Workspace</b><span id="wsmeta">SIGN IN</span></button>
  <section class="workspace" id="ws" hidden></section>
  <button class="toggle" id="facetoggle" aria-expanded="false">◉ <b>Appearance</b><span>FACE SETTINGS</span></button>
@@ -1599,7 +1644,11 @@ html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23
  <input id="brain-cloud-search" maxlength="120" placeholder="Search your cloud knowledge…" aria-label="Search cloud knowledge">
  <div id="brain-cloud-items" class="items"></div>
 </section><h3 style="margin-top:14px">Local knowledge graph</h3><p class="mute">Explore links between your saved tasks, memories and workflows. This index is generated on this device and is not uploaded.</p><input id="knowledge-search" maxlength="120" placeholder="Search linked items…" aria-label="Search knowledge graph"><p class="status" id="knowledge-status" aria-live="polite">Local index ready.</p><div id="knowledge-items" class="items"></div><div class="actions"><button type="button" id="memoryclear">Clear saved memory</button><button type="button" id="activityclear">Clear activity log</button></div></section>
- <div class="chat-tools"><button type="button" id="chat-history-toggle" aria-expanded="false">◷ Chat history</button><button type="button" id="chat-new">＋ New chat</button><span id="chat-history-status">Saved conversations are kept in your account.</span></div><section id="chat-history-panel" class="chat-history-panel" hidden><div class="chat-history-head"><strong>Saved conversations</strong><button type="button" id="chat-history-close">×</button></div><input id="chat-history-search" type="search" maxlength="100" placeholder="Search conversations…" aria-label="Search conversations"><div id="chat-history-items" class="chat-history-items"></div></section><section class="chat" id="chat" role="log" aria-live="off"><button type="button" class="chat-jump" id="chat-jump-latest" aria-label="Jump to latest message" title="Jump to latest message" hidden>↓</button></section>
+ <details class="chat-options history-options">
+  <summary aria-label="Chat history and conversation actions"><span>More</span><span class="options-chevron">⌄</span></summary>
+  <div class="chat-tools"><button type="button" id="chat-history-toggle" aria-expanded="false">◷ Chat history</button><button type="button" id="chat-new">＋ New chat</button><span id="chat-history-status">Saved conversations are kept in your account.</span></div>
+  <section id="chat-history-panel" class="chat-history-panel" hidden><div class="chat-history-head"><strong>Saved conversations</strong><button type="button" id="chat-history-close">×</button></div><input id="chat-history-search" type="search" maxlength="100" placeholder="Search conversations…" aria-label="Search conversations"><div id="chat-history-items" class="chat-history-items"></div></section>
+ </details><section class="chat" id="chat" role="log" aria-live="off"><button type="button" class="chat-jump" id="chat-jump-latest" aria-label="Jump to latest message" title="Jump to latest message" hidden>↓</button></section>
  <div class="image-attachment" id="imageattachment" hidden><img id="imagepreview" alt="Image ready to send to Bosley"><div><strong>Image attached</strong><small>Sent only when you press send</small></div><button type="button" id="removeimage" aria-label="Remove attached image">×</button></div><div class="file-attachment" id="file-attachment" hidden><strong id="file-attachment-label">Files attached</strong><button type="button" id="remove-files" aria-label="Remove attached files">×</button></div><input id="file-input" type="file" accept="image/*,.txt,.md,.json,.csv,.log,.xml,.yaml,.yml,.html,.css,.js,.ts" multiple hidden><input id="camera-input" type="file" accept="image/*" capture="environment" hidden><div class="attach-menu" id="attach-menu" role="menu" aria-label="Add to message" hidden><button type="button" id="attach-files" role="menuitem"><span>＋</span> Photos &amp; files</button><button type="button" id="camera" role="menuitem"><span>▧</span> Take a photo</button><button type="button" id="screen" role="menuitem" hidden><span>▣</span> Capture screen</button><button type="button" id="attach-workspace" role="menuitem"><span>▤</span> Open workspace</button><button type="button" id="attach-automation" role="menuitem"><span>✦</span> Open AI agents &amp; automations</button><button type="button" id="attach-skills" role="menuitem"><span>✳</span> Open skills</button></div><form class="composer" id="form"><button type="button" id="plus" aria-label="Open attachments and tools" aria-expanded="false" title="Add files or tools">+</button><button type="button" id="mic" aria-label="Start voice input" title="Voice input">🎙</button><input id="in" placeholder="Message Bosley…" autocomplete="off" maxlength="2000" aria-label="Message"><button id="send" aria-label="Send message">↑</button></form>
 <nav id="bosley-mobile-nav" aria-label="Primary navigation">
  <button type="button" data-bosley-tab="home" aria-label="Home" aria-current="false"><span aria-hidden="true">⌂</span><small>Home</small></button>

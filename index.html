@@ -968,7 +968,7 @@ body.desktop-floating-view #side-dock .dock-body #automation-skill-options{
 
 /* Bosley radial command home: seven equal angular positions around the core. */
 #home-screen{display:none;position:absolute;inset:58px 0 0;z-index:4;overflow:auto;align-items:center;justify-content:center;padding:18px 12px;background:#030609;isolation:isolate}
-#home-screen::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.82;background-image:linear-gradient(rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(rgba(117,157,180,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.13) 1px,transparent 1px);background-size:36px 36px,36px 36px,9px 9px,9px 9px;background-position:center}
+#home-screen::before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background-image:linear-gradient(rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.34) 1px,transparent 1px),linear-gradient(rgba(117,157,180,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,157,180,.13) 1px,transparent 1px);background-size:36px 36px,36px 36px,9px 9px,9px 9px;background-position:center}
 body.bosley-home #home-screen{display:flex}
 body.bosley-home #panel{position:fixed}
 body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
@@ -1444,12 +1444,12 @@ html[data-theme="light"] .modebar button.on{background:linear-gradient(135deg,#2
 body.bosley-home #home-screen{display:flex}
 body.bosley-home #panel{position:fixed}
 body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
-#home-screen::before{content:"";position:fixed;inset:58px 0 0;z-index:-1;pointer-events:none;opacity:.82;background-image:linear-gradient(rgba(111,159,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(111,159,184,.18) 1px,transparent 1px),linear-gradient(rgba(111,159,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,159,184,.07) 1px,transparent 1px);background-size:72px 72px,72px 72px,12px 12px,12px 12px;background-position:center}
-.blueprint-home{width:min(100%,700px);min-height:min(690px,calc(100dvh - 115px));display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:auto}
+#home-screen::before{content:"";position:fixed;inset:58px 0 0;z-index:-1;pointer-events:none;opacity:.82;background-image:linear-gradient(rgba(139,190,216,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(139,190,216,.34) 1px,transparent 1px),linear-gradient(rgba(139,190,216,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(139,190,216,.14) 1px,transparent 1px);background-size:72px 72px,72px 72px,12px 12px,12px 12px;background-position:center}
+.blueprint-home{width:min(100%,700px);min-height:min(690px,calc(100dvh - 115px));display:flex;align-items:center;justify-content:center;margin:auto}
 .blueprint-home-heading{padding:8px 8px 0;text-align:center}
 .blueprint-kicker{color:#a8d2e4;font:700 10px ui-monospace,monospace;letter-spacing:.2em}
 .blueprint-home-heading p{margin:8px 0 0;color:#8195a1;font:400 12px system-ui,sans-serif;letter-spacing:.02em}
-.blueprint-stage{position:relative;display:grid;width:min(100%,590px);aspect-ratio:1.18/1;max-height:570px;margin:auto;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center;gap:clamp(5px,2vw,18px)}
+.blueprint-stage{position:relative;display:grid;width:min(100%,590px);aspect-ratio:1/1;max-height:570px;margin:auto;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;align-items:center;justify-items:center;gap:clamp(5px,2vw,18px)}
 .blueprint-shortcut{position:relative;z-index:1;display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(12px) scale(.78);min-width:88px;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid rgba(133,184,209,.22);border-radius:18px;background:linear-gradient(145deg,rgba(15,25,33,.95),rgba(6,12,18,.96));color:#d6e8f0;box-shadow:0 8px 24px rgba(0,0,0,.28);font:600 10px system-ui,sans-serif;transition:transform .18s,border-color .18s,background .18s}
 .blueprint-home.expanded .blueprint-shortcut{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .blueprint-home.expanded .shortcut-workspace{transition-delay:.02s}.blueprint-home.expanded .shortcut-agents{transition-delay:.05s}.blueprint-home.expanded .shortcut-automation{transition-delay:.08s}.blueprint-home.expanded .shortcut-learning{transition-delay:.11s}.blueprint-home.expanded .shortcut-writing{transition-delay:.14s}.blueprint-home.expanded .shortcut-trading{transition-delay:.17s}.blueprint-home.expanded .shortcut-chat{transition-delay:.2s}
@@ -1466,7 +1466,7 @@ body.bosley-home #panel>:not(.top):not(#home-screen){display:none!important}
 .blueprint-home-footer button{padding:9px 13px;border:1px solid rgba(137,187,210,.25);border-radius:12px;background:rgba(13,25,33,.9);color:#c6e3ef;font:600 11px system-ui,sans-serif}
 .blueprint-home-footer button span{margin-left:8px}
 html[data-theme="light"] #home-screen{background:#edf4f7}
-html[data-theme="light"] #home-screen::before{opacity:.48;background-image:linear-gradient(rgba(58,106,132,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.18) 1px,transparent 1px),linear-gradient(rgba(58,106,132,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.07) 1px,transparent 1px)}
+html[data-theme="light"] #home-screen::before{opacity:.78;background-image:linear-gradient(rgba(58,106,132,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.18) 1px,transparent 1px),linear-gradient(rgba(58,106,132,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,106,132,.07) 1px,transparent 1px)}
 html[data-theme="light"] .blueprint-kicker{color:#315f75}
 html[data-theme="light"] .blueprint-home-heading p,html[data-theme="light"] .blueprint-home-footer{color:#637985}
 html[data-theme="light"] .blueprint-shortcut{background:linear-gradient(145deg,#fff,#edf4f7);color:#1b303b;border-color:#c8d9e1;box-shadow:0 7px 20px rgba(34,70,88,.08)}
@@ -1476,7 +1476,7 @@ html[data-theme="light"] .blueprint-core svg ellipse{fill:#edf4f7}
 html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23485b;border-color:#c4d8e2}
 @media(max-width:540px){
  #home-screen{padding:16px 12px 22px}
- .blueprint-home{min-height:calc(100dvh - 112px);gap:8px}
+ .blueprint-home{min-height:calc(100dvh - 112px)}
  .blueprint-stage{width:100%;aspect-ratio:1/1;max-height:480px;gap:4px}
  .blueprint-shortcut{min-width:76px;min-height:70px;padding:7px 5px;border-radius:15px;font-size:9px}
  .shortcut-icon{width:29px;height:29px}
@@ -1508,10 +1508,6 @@ html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23
 
  <section id="home-screen" aria-label="Bosley home">
   <div class="blueprint-home">
-   <div class="blueprint-home-heading">
-    <span class="blueprint-kicker">BOSLEY COMPANION</span>
-    <p>Your space. Your tools. One companion.</p>
-   </div>
    <div class="blueprint-stage" aria-label="Bosley shortcuts">
     <button type="button" class="blueprint-shortcut shortcut-workspace" data-home-view="ws"><span class="shortcut-icon">▤</span><span>Workspace</span></button>
     <button type="button" class="blueprint-shortcut shortcut-agents" data-home-view="agents-panel"><span class="shortcut-icon">◈</span><span>AI Agents</span></button>
@@ -1523,10 +1519,6 @@ html[data-theme="light"] .blueprint-home-footer button{background:#fff;color:#23
     <button type="button" class="blueprint-core" id="home-core" aria-label="Show Bosley shortcuts" aria-expanded="false">
      <svg viewBox="0 0 150 180" aria-hidden="true"><path d="M75 12C42 12 18 39 18 76v43c0 5 2 8 6 8 4 0 8-4 12-9 4-5 8-7 12-7 5 0 8 4 12 9 4 5 8 8 13 8s9-3 13-8c5-5 7-9 12-9 4 0 8 2 12 7 4 5 8 9 12 9 4 0 6-3 6-8V76c0-37-26-64-60-64Z" fill="currentColor"/><ellipse class="blueprint-ghost-eye" cx="56" cy="78" rx="10.5" ry="14.5" fill="#05080b"/><ellipse class="blueprint-ghost-eye" cx="94" cy="78" rx="10.5" ry="14.5" fill="#05080b"/></svg>
     </button>
-   </div>
-   <div class="blueprint-home-footer">
-    <span>READY WHEN YOU ARE</span>
-    <button type="button" id="home-chat-open">Open chat <span>↗</span></button>
    </div>
   </div>
  </section>

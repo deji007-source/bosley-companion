@@ -235,7 +235,7 @@ public class BosleyOverlayService extends Service {
     if("ghost".equals(style)){launcher=new GhostMascotView(this);}
     else{
       launcher=new View(this){final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);@Override protected void onDraw(Canvas c){super.onDraw(c);float inset=dp(1);p.setColor(Color.BLACK);p.setStyle(Paint.Style.FILL);c.drawRoundRect(inset,inset,getWidth()-inset,getHeight()-inset,"island".equals(style)?getHeight()/2f:getWidth()/2f,"island".equals(style)?getHeight()/2f:getWidth()/2f,p);p.setColor(Color.rgb(62,72,80));p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(1));c.drawRoundRect(inset,inset,getWidth()-inset,getHeight()-inset,"island".equals(style)?getHeight()/2f:getWidth()/2f,"island".equals(style)?getHeight()/2f:getWidth()/2f,p);}};
-      launcher.setContentDescription("Bosley floating companion. Tap to open Pulse; drag to move.");
+      launcher.setContentDescription("Bosley floating companion. Tap to open Pulse; move by dragging.");
     }
     GradientDrawable bg=new GradientDrawable();bg.setColor(Color.BLACK);bg.setCornerRadius("island".equals(style)?dp(24):dp(40));bg.setStroke(dp(1),Color.rgb(55,65,72));launcher.setBackground(bg);launcher.setElevation(dp(10));bar=launcher;
     lp=new WindowManager.LayoutParams(widgetSize,"island".equals(style)?dp(34):widgetSize,Build.VERSION.SDK_INT>=26?WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY:WindowManager.LayoutParams.TYPE_PHONE,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);
